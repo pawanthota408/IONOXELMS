@@ -90,10 +90,15 @@ val BrandGreen = Color(0xFF16A34A)
 val BrandGreenDark = Color(0xFF15803D)
 val BrandGreenBg = Color(0xFFF0FDF4)
 val BrandGreenBorder = Color(0x3316A34A)
+val AccentPurple = Color(0xFF7C3AED)
+val PurpleBg = Color(0xFFF5F3FF)
+val AccentCyan = Color(0xFF0891B2)
+val CyanBg = Color(0xFFECFEFF)
+val NavyDark = Color(0xFF0F172A)
 
 /**
  * Student Dashboard Screen for Ionoxetech LMS Application
- * Synced with Brand Green #16A34A Primary Palette
+ * Primary Brand = Green #16A34A with balanced multi-color accents
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -188,7 +193,7 @@ fun DashboardContent(
                             text = "IONOXE LMS",
                             fontSize = 17.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1E293B)
+                            color = NavyDark
                         )
                     }
                 },
@@ -303,7 +308,7 @@ fun DashboardContent(
                                 pendingTasks = dashboardData.assignmentsPending
                             )
 
-                            // 2. STATS ROW (3 Cards: Enrolled, Quizzes, Pending Tasks)
+                            // 2. STATS ROW (3 Cards: Enrolled, Quizzes, Pending Tasks with Balanced Colors)
                             StatsSummaryRow(
                                 enrolled = dashboardData.enrolledCount,
                                 quizzes = dashboardData.quizCount,
@@ -363,7 +368,7 @@ fun WelcomeStripBanner(
                 text = "Hi, $firstName! 👋",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF0F172A)
+                color = NavyDark
             )
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -405,7 +410,7 @@ fun WelcomeStripBanner(
 }
 
 /**
- * Stats Summary Row
+ * Stats Summary Row with Multi-Color Accents (Green, Violet, Cyan)
  */
 @Composable
 fun StatsSummaryRow(
@@ -431,8 +436,8 @@ fun StatsSummaryRow(
             title = "Quizzes",
             value = quizzes.toString(),
             icon = Icons.Default.Help,
-            accentColor = ProfessionalGreen,
-            bgColor = Color(0xFFECFDF5)
+            accentColor = AccentPurple,
+            bgColor = PurpleBg
         )
 
         StatCard(
@@ -440,8 +445,8 @@ fun StatsSummaryRow(
             title = "Pending",
             value = pending.toString(),
             icon = Icons.Default.Assignment,
-            accentColor = Color(0xFF0891B2),
-            bgColor = Color(0xFFECFEFF)
+            accentColor = AccentCyan,
+            bgColor = CyanBg
         )
     }
 }
@@ -486,7 +491,7 @@ fun StatCard(
                 text = value,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF0F172A)
+                color = NavyDark
             )
 
             Text(
@@ -499,7 +504,7 @@ fun StatCard(
 }
 
 /**
- * Next Class Banner
+ * Next Class Banner (Slate Navy Card with Emerald Live Badge & Green CTA Button)
  */
 @Composable
 fun NextClassBanner(
@@ -508,7 +513,7 @@ fun NextClassBanner(
 ) {
     Card(
         shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF0F172A)),
+        colors = CardDefaults.cardColors(containerColor = NavyDark),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -562,7 +567,7 @@ fun NextClassBanner(
 
             Button(
                 onClick = { onJoinClick(nextClass.meetingLink) },
-                colors = ButtonDefaults.buttonColors(containerColor = ProfessionalGreen),
+                colors = ButtonDefaults.buttonColors(containerColor = BrandGreen),
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -597,7 +602,7 @@ fun ClassScheduleSection(
             text = "Class Schedule",
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF0F172A)
+            color = NavyDark
         )
 
         Spacer(modifier = Modifier.height(10.dp))
@@ -648,7 +653,7 @@ fun ScheduleCardItem(
                     text = item.courseTitle ?: "Session",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0F172A)
+                    color = NavyDark
                 )
 
                 Spacer(modifier = Modifier.height(2.dp))
@@ -663,7 +668,7 @@ fun ScheduleCardItem(
             if (!item.meetingLink.isNullOrBlank()) {
                 Button(
                     onClick = { onJoinClick(item.meetingLink) },
-                    colors = ButtonDefaults.buttonColors(containerColor = ProfessionalGreen),
+                    colors = ButtonDefaults.buttonColors(containerColor = BrandGreen),
                     shape = RoundedCornerShape(8.dp)
                 ) {
                     Text("JOIN", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
@@ -691,14 +696,14 @@ fun MyCoursesSection(
                 text = "My Courses",
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF0F172A)
+                color = NavyDark
             )
 
             Text(
                 text = "${courses.size} Enrolled",
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = ProfessionalGreen
+                color = BrandGreen
             )
         }
 
@@ -768,7 +773,7 @@ fun CourseCardItem(
                     text = course.title ?: "Course",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0F172A),
+                    color = NavyDark,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -804,7 +809,7 @@ fun JobsSection(jobs: List<JobItem>) {
             text = "Career Opportunities",
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF0F172A)
+            color = NavyDark
         )
 
         Spacer(modifier = Modifier.height(10.dp))
@@ -837,7 +842,7 @@ fun JobCardItem(job: JobItem) {
                     text = job.title ?: "Opportunity",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0F172A)
+                    color = NavyDark
                 )
 
                 Surface(
