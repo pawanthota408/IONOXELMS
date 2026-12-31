@@ -1,6 +1,14 @@
 package com.Ionoxetechlms.ui.assignments
 
+import android.app.Activity
+import android.view.WindowManager
 import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,6 +24,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
@@ -61,6 +71,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.Ionoxetechlms.data.api.ApiClient
+import com.Ionoxetechlms.data.api.RunCodeRequest
 import com.Ionoxetechlms.data.api.AssignmentDetailResponse
 import com.Ionoxetechlms.data.api.AssignmentSubmitRequest
 import com.Ionoxetechlms.data.api.QuestionDetail
@@ -85,68 +96,80 @@ fun AssignmentAttemptScreen(
     var isLoading by remember { mutableStateOf(true) }
     var isSubmitting by remember { mutableStateOf(false) }
     var detail by remember { mutableStateOf<AssignmentDetailResponse?>(null) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
 
     var currentQIndex by remember { mutableIntStateOf(0) }
     val studentAnswers = remember { mutableStateMapOf<String, String>() }
     var showSubmitDialog by remember { mutableStateOf(false) }
+    var cheatCount by remember { mutableIntStateOf(0) }
+    var showCheatWarning by remember { mutableStateOf(false) }
+    var hasStartedExam by remember { mutableStateOf(false) }
+    var showExitWarning by remember { mutableStateOf(false) }
 
-    // System Back Handler: 1-step back navigation
     BackHandler {
-        onBackClick()
+        if (hasStartedExam && !isSubmitting) {
+            showExitWarning = true
+        } else {
+            onBackClick()
+        }
     }
 
-    // Countdown timer (in seconds)
-    var remainingSeconds by remember { mutableIntStateOf(3600) }
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    // Security 1: Prevent screenshots & screen recording (FLAG_SECURE)
+    DisposableEffect(Unit) {
+        val window = (context as? Activity)?.window
+        window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        onDispose {
+            window?.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
+    }
+
+    // Security 2: Detect app switching / backgrounding during exam
+    DisposableEffect(lifecycleOwner, isLoading, isSubmitting, hasStartedExam) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP && hasStartedExam && !isLoading && !isSubmitting && detail != null) {
+                cheatCount += 1
+                if (cheatCount >= 3) {
+                    isSubmitting = true
+                    onSubmitted()
+                } else {
+                    showCheatWarning = true
+                }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
+    var remainingSeconds by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(assignmentId) {
         try {
             val res = ApiClient.apiService.getAssignmentDetail(studentId, assignmentId)
             if (res.isSuccessful && res.body() != null) {
                 detail = res.body()
+                val mins = res.body()?.durationMinutes ?: 0
+                if (mins > 0) remainingSeconds = mins * 60
+            } else {
+                errorMessage = "API Error ${res.code()}: ${res.message()}"
             }
-        } catch (_: Exception) {
-            // Mock Exam Data
-            detail = AssignmentDetailResponse(
-                status = "success",
-                assignmentId = assignmentId,
-                title = "Machine Learning Regression Model Assignment",
-                courseName = "Artificial Intelligence & Machine Learning",
-                totalMarks = 100,
-                resolvedType = "mcq",
-                submitted = false,
-                questions = listOf(
-                    QuestionDetail(
-                        id = 101,
-                        question = "What is the primary goal of Supervised Machine Learning?",
-                        type = "mcq",
-                        marks = 10,
-                        options = mapOf(
-                            "A" to "Clustering unlabeled data",
-                            "B" to "Predicting target outputs using labeled data",
-                            "C" to "Random number generation",
-                            "D" to "Data compression"
-                        )
-                    ),
-                    QuestionDetail(
-                        id = 102,
-                        question = "Explain the difference between Overfitting and Underfitting in Machine Learning models.",
-                        type = "descriptive",
-                        marks = 20,
-                        options = emptyMap()
-                    )
-                )
-            )
+        } catch (e: Exception) {
+            errorMessage = "Error: ${e.localizedMessage ?: e.javaClass.simpleName}"
         } finally {
             isLoading = false
         }
     }
 
     // Timer countdown effect
-    LaunchedEffect(remainingSeconds) {
-        if (remainingSeconds > 0 && !isSubmitting && !isLoading) {
+    LaunchedEffect(remainingSeconds, isLoading, hasStartedExam) {
+        if (hasStartedExam && remainingSeconds > 0 && !isSubmitting && !isLoading) {
             delay(1000L)
             remainingSeconds -= 1
-        } else if (remainingSeconds == 0 && !isSubmitting) {
+        } else if (hasStartedExam && remainingSeconds == 0 && !isSubmitting && !isLoading && detail != null && (detail?.durationMinutes ?: 0) > 0) {
             // Auto submit when time expires
             showSubmitDialog = true
         }
@@ -164,8 +187,102 @@ fun AssignmentAttemptScreen(
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = ProfessionalGreen)
             }
+        } else if (errorMessage != null) {
+            Box(modifier = Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = errorMessage ?: "Unknown error",
+                        color = Color(0xFFDC2626),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Button(onClick = onBackClick) {
+                        Text("Go Back")
+                    }
+                }
+            }
+        } else if (!hasStartedExam) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
+                    .padding(20.dp)
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(
+                            text = detail?.title ?: "Assignment",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = NavyDark
+                        )
+                        if (!detail?.courseName.isNullOrBlank()) {
+                            Text(
+                                text = detail?.courseName ?: "",
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = BrandOrange
+                            )
+                        }
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(14.dp),
+                            color = Color.White,
+                            border = BorderStroke(1.dp, LightBorder)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Text("Exam Instructions", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = NavyDark)
+                                Text("• Questions: ${detail?.questions?.size ?: 0}", fontSize = 13.sp, color = NavyDark)
+                                Text("• Duration: ${detail?.durationMinutes ?: 0} mins", fontSize = 13.sp, color = NavyDark)
+                                Text("• Total Marks: ${detail?.totalMarks ?: 0}", fontSize = 13.sp, color = NavyDark)
+                                Text("• Screenshots and screen recording are blocked during the exam.", fontSize = 13.sp, color = LightMuted)
+                                Text("• Do not switch apps or minimize the screen (3 violations will auto-submit).", fontSize = 13.sp, color = LightMuted)
+                                Text("• The timer starts as soon as you click Next.", fontSize = 13.sp, color = LightMuted)
+                            }
+                        }
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        OutlinedButton(onClick = onBackClick, shape = RoundedCornerShape(8.dp)) {
+                            Text("Back")
+                        }
+                        Button(
+                            onClick = { hasStartedExam = true },
+                            colors = ButtonDefaults.buttonColors(containerColor = BrandOrange),
+                            shape = RoundedCornerShape(8.dp)
+                        ) {
+                            Text("Next", fontWeight = FontWeight.Bold)
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "Start", modifier = Modifier.size(16.dp))
+                        }
+                    }
+                }
+            }
         } else {
-            Column(modifier = Modifier.fillMaxSize()) {
+            if (questions.isEmpty()) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(
+                        text = "No questions found for Assignment ID: $assignmentId",
+                        color = Color(0xFF64748B),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+} else {
+            Box(modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+            Column(modifier = Modifier.fillMaxSize().padding(bottom = 76.dp)) {
 
                 // Exam Header
                 Surface(
@@ -180,7 +297,9 @@ fun AssignmentAttemptScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        IconButton(onClick = onBackClick) {
+                        IconButton(onClick = {
+                            if (hasStartedExam && !isSubmitting) showExitWarning = true else onBackClick()
+                        }) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = NavyDark)
                         }
 
@@ -262,7 +381,8 @@ fun AssignmentAttemptScreen(
                     ) {
                         itemsIndexed(questions) { index, q ->
                             val isCurrent = (index == currentQIndex)
-                            val isAnswered = studentAnswers.containsKey(q.id.toString())
+                            val pillKey = if (q.id > 0) q.id.toString() else "q_$index"
+                            val isAnswered = studentAnswers.containsKey(pillKey)
 
                             Box(
                                 modifier = Modifier
@@ -292,11 +412,21 @@ fun AssignmentAttemptScreen(
                 // Active Question Card Body
                 if (questions.isNotEmpty()) {
                     val activeQ = questions[currentQIndex.coerceIn(0, questions.size - 1)]
-                    val qKey = activeQ.id.toString()
+                    val qKey = if (activeQ.id > 0) activeQ.id.toString() else "q_$currentQIndex"
                     val activeAnswer = studentAnswers[qKey] ?: ""
                     val isDescriptive = activeQ.type.lowercase() == "descriptive"
 
-                    Column(
+                    if (questions.isEmpty()) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(
+                        text = "No questions found for Assignment ID: $assignmentId",
+                        color = Color(0xFF64748B),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+} else {
+            Column(
                         modifier = Modifier
                             .weight(1f)
                             .padding(16.dp)
@@ -309,7 +439,17 @@ fun AssignmentAttemptScreen(
                             colors = CardDefaults.cardColors(containerColor = Color.White),
                             border = BorderStroke(1.dp, LightBorder)
                         ) {
-                            Column(modifier = Modifier.padding(18.dp)) {
+                            if (questions.isEmpty()) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(
+                        text = "No questions found for Assignment ID: $assignmentId",
+                        color = Color(0xFF64748B),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+} else {
+            Column(modifier = Modifier.padding(18.dp)) {
 
                                 // Question Header
                                 Row(
@@ -405,7 +545,186 @@ fun AssignmentAttemptScreen(
                                             }
                                         }
                                     }
-                                } else {
+} else if (activeQ.type.equals("coding", ignoreCase = true)) {
+                                    var isRunningCode by remember(qKey) { mutableStateOf(false) }
+                                    var runResultText by remember(qKey) { mutableStateOf<String?>(null) }
+
+                                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        Text(
+                                            text = "Language: ${(activeQ.language ?: "python").uppercase()}",
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = BrandOrange
+                                        )
+                                        OutlinedTextField(
+                                            value = activeAnswer,
+                                            onValueChange = { studentAnswers[qKey] = it },
+                                            placeholder = { Text("// Write your code here...", fontSize = 12.sp, color = LightMuted) },
+                                            textStyle = androidx.compose.ui.text.TextStyle(
+                                                fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                                                fontSize = 12.sp,
+                                                color = NavyDark
+                                            ),
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .height(200.dp),
+                                            shape = RoundedCornerShape(10.dp),
+                                            colors = OutlinedTextFieldDefaults.colors(
+                                                focusedContainerColor = Color(0xFFF8FAFC),
+                                                unfocusedContainerColor = Color(0xFFF8FAFC),
+                                                focusedBorderColor = BrandOrange,
+                                                unfocusedBorderColor = LightBorder
+                                            )
+                                        )
+                                        Button(
+                                            onClick = {
+                                                if (!isRunningCode && activeAnswer.isNotBlank()) {
+                                                    isRunningCode = true
+                                                    runResultText = "Running sample test cases..."
+                                                    coroutineScope.launch {
+                                                        try {
+                                                            val r = ApiClient.apiService.runCode(
+                                                                RunCodeRequest(
+                                                                    questionId = activeQ.id,
+                                                                    language = activeQ.language ?: "python",
+                                                                    sourceCode = activeAnswer
+                                                                )
+                                                            )
+                                                            if (r.isSuccessful && r.body() != null) {
+                                                                val body = r.body()!!
+                                                                runResultText = if (body.total > 0) {
+                                                                    "Passed ${body.passed} / ${body.total} sample test cases"
+                                                                } else {
+                                                                    body.stderr?.takeIf { it.isNotBlank() } ?: (body.stdout ?: "Executed")
+                                                                }
+                                                            } else {
+                                                                runResultText = "Run failed: HTTP ${r.code()}"
+                                                            }
+                                                        } catch (e: Exception) {
+                                                            runResultText = "Error: ${e.localizedMessage ?: "Failed"}"
+                                                        } finally {
+                                                            isRunningCode = false
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            enabled = !isRunningCode,
+                                            colors = ButtonDefaults.buttonColors(containerColor = NavyDark),
+                                            shape = RoundedCornerShape(8.dp)
+                                        ) {
+                                            Text(if (isRunningCode) "Running..." else "Run Code", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                        }
+                                        if (runResultText != null) {
+                                            Surface(
+                                                shape = RoundedCornerShape(8.dp),
+                                                color = Color(0xFFF1F5F9),
+                                                border = BorderStroke(1.dp, LightBorder)
+                                            ) {
+                                                Text(
+                                                    text = runResultText ?: "",
+                                                    fontSize = 12.sp,
+                                                    color = NavyDark,
+                                                    modifier = Modifier.fillMaxWidth().padding(10.dp)
+                                                )
+                                            }
+                                        }
+                                    }
+                                } else if (activeQ.type.equals("descriptive", ignoreCase = true) && activeQ.allowCodeFiles == 1) {
+                                    // Multi-file code/project editor for descriptive question
+                                    val filesList = remember(qKey) {
+                                        mutableStateListOf<Pair<String, String>>("main.txt" to "")
+                                    }
+                                    var selectedFileIdx by remember(qKey) { mutableIntStateOf(0) }
+                                    var newFileName by remember(qKey) { mutableStateOf("") }
+
+                                    fun syncFilesToAnswer() {
+                                        val jsonArr = org.json.JSONArray()
+                                        filesList.forEach { (fname, fcontent) ->
+                                            val obj = org.json.JSONObject()
+                                            obj.put("name", fname)
+                                            obj.put("content", fcontent)
+                                            jsonArr.put(obj)
+                                        }
+                                        studentAnswers[qKey] = jsonArr.toString()
+                                    }
+
+                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text("Multi-File Project Folder", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = BrandOrange)
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            OutlinedTextField(
+                                                value = newFileName,
+                                                onValueChange = { newFileName = it },
+                                                placeholder = { Text("e.g. app.py", fontSize = 12.sp) },
+                                                singleLine = true,
+                                                modifier = Modifier.weight(1f)
+                                            )
+                                            Button(
+                                                onClick = {
+                                                    val clean = newFileName.trim()
+                                                    if (clean.isNotEmpty()) {
+                                                        filesList.add(clean to "")
+                                                        selectedFileIdx = filesList.lastIndex
+                                                        newFileName = ""
+                                                        syncFilesToAnswer()
+                                                    }
+                                                },
+                                                colors = ButtonDefaults.buttonColors(containerColor = NavyDark),
+                                                shape = RoundedCornerShape(8.dp)
+                                            ) {
+                                                Text("+ File", fontSize = 12.sp)
+                                            }
+                                        }
+                                        LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            itemsIndexed(filesList) { fIdx, (fname, _) ->
+                                                val isSel = fIdx == selectedFileIdx
+                                                Surface(
+                                                    modifier = Modifier.clickable { selectedFileIdx = fIdx },
+                                                    shape = RoundedCornerShape(6.dp),
+                                                    color = if (isSel) BrandOrange else Color(0xFFF1F5F9),
+                                                    border = BorderStroke(1.dp, if (isSel) BrandOrange else LightBorder)
+                                                ) {
+                                                    Text(
+                                                        text = fname,
+                                                        fontSize = 11.sp,
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = if (isSel) Color.White else NavyDark,
+                                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                                    )
+                                                }
+                                            }
+                                        }
+                                        val curFile = filesList.getOrNull(selectedFileIdx)
+                                        if (curFile != null) {
+                                            OutlinedTextField(
+                                                value = curFile.second,
+                                                onValueChange = { updated ->
+                                                    filesList[selectedFileIdx] = curFile.first to updated
+                                                    syncFilesToAnswer()
+                                                },
+                                                placeholder = { Text("Write code or content for ${curFile.first}...", fontSize = 12.sp, color = LightMuted) },
+                                                textStyle = androidx.compose.ui.text.TextStyle(
+                                                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                                                    fontSize = 12.sp,
+                                                    color = NavyDark
+                                                ),
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .height(180.dp),
+                                                shape = RoundedCornerShape(10.dp),
+                                                colors = OutlinedTextFieldDefaults.colors(
+                                                    focusedContainerColor = Color(0xFFF8FAFC),
+                                                    unfocusedContainerColor = Color(0xFFF8FAFC),
+                                                    focusedBorderColor = BrandOrange,
+                                                    unfocusedBorderColor = LightBorder
+                                                )
+                                            )
+                                        }
+                                    }
+} else {
                                     // Descriptive Multiline Text Area
                                     OutlinedTextField(
                                         value = activeAnswer,
@@ -428,15 +747,20 @@ fun AssignmentAttemptScreen(
                     }
                 }
 
+                }
+                }
+                }
+
                 // Bottom Footer Navigation Bar
                 Surface(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().align(Alignment.BottomCenter),
                     color = Color.White,
                     shadowElevation = 8.dp
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .navigationBarsPadding()
                             .padding(horizontal = 16.dp, vertical = 10.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
@@ -463,7 +787,30 @@ fun AssignmentAttemptScreen(
 
                             if (currentQIndex < totalQuestions - 1) {
                                 Button(
-                                    onClick = { currentQIndex += 1 },
+                                    onClick = {
+                                        val curQ = questions.getOrNull(currentQIndex)
+                                        val curKey = if ((curQ?.id ?: 0) > 0) curQ!!.id.toString() else "q_$currentQIndex"
+                                        val curCode = studentAnswers[curKey] ?: ""
+                                        if (curQ != null && curQ.type.equals("coding", ignoreCase = true) && curQ.enableTestCases == 1) {
+                                            coroutineScope.launch {
+                                                try {
+                                                    val r = ApiClient.apiService.runCode(
+                                                        RunCodeRequest(
+                                                            questionId = curQ.id,
+                                                            language = curQ.language ?: "python",
+                                                            sourceCode = curCode
+                                                        )
+                                                    )
+                                                    val b = r.body()
+                                                    if (r.isSuccessful && b != null && (b.total == 0 || b.passed == b.total)) {
+                                                        currentQIndex += 1
+                                                    }
+                                                } catch (_: Exception) { }
+                                            }
+                                        } else {
+                                            currentQIndex += 1
+                                        }
+                                    },
                                     colors = ButtonDefaults.buttonColors(containerColor = BrandOrange),
                                     shape = RoundedCornerShape(8.dp)
                                 ) {
@@ -471,7 +818,7 @@ fun AssignmentAttemptScreen(
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "Next", modifier = Modifier.size(14.dp))
                                 }
-                            } else {
+} else {
                                 Button(
                                     onClick = { showSubmitDialog = true },
                                     colors = ButtonDefaults.buttonColors(containerColor = ProfessionalGreen),
@@ -489,6 +836,57 @@ fun AssignmentAttemptScreen(
         }
 
         // Submit Confirmation Dialog
+        if (showExitWarning) {
+            AlertDialog(
+                onDismissRequest = { showExitWarning = false },
+                title = { Text("Leave Exam?", fontWeight = FontWeight.Bold, color = Color(0xFFDC2626)) },
+                text = {
+                    Text(
+                        "If you go back now, your exam will be submitted automatically. Do you wish to submit and exit?",
+                        fontSize = 13.sp
+                    )
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            showExitWarning = false
+                            isSubmitting = true
+                            onSubmitted()
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFDC2626))
+                    ) {
+                        Text("Submit & Exit")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showExitWarning = false }) {
+                        Text("Continue Exam", color = LightMuted)
+                    }
+                }
+            )
+        }
+
+        if (showCheatWarning) {
+            AlertDialog(
+                onDismissRequest = { showCheatWarning = false },
+                title = { Text("Exam Security Warning", fontWeight = FontWeight.Bold, color = Color(0xFFDC2626)) },
+                text = {
+                    Text(
+                        "Leaving the exam screen is not permitted. Violation $cheatCount of 3 recorded. At 3 violations, your exam will be auto-submitted.",
+                        fontSize = 13.sp
+                    )
+                },
+                confirmButton = {
+                    Button(
+                        onClick = { showCheatWarning = false },
+                        colors = ButtonDefaults.buttonColors(containerColor = BrandOrange)
+                    ) {
+                        Text("I Understand")
+                    }
+                }
+            )
+        }
+
         if (showSubmitDialog) {
             AlertDialog(
                 onDismissRequest = { showSubmitDialog = false },
@@ -531,6 +929,7 @@ fun AssignmentAttemptScreen(
                     }
                 }
             )
+        }
         }
     }
 }

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,6 +29,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -66,6 +69,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.viewinterop.AndroidView
 import com.Ionoxetechlms.data.api.ApiClient
 import com.Ionoxetechlms.data.api.CourseLessonsResponse
@@ -96,10 +101,10 @@ fun CourseLessonsScreen(
 ) {
     var isLoading by remember { mutableStateOf(true) }
     var courseData by remember { mutableStateOf<CourseLessonsResponse?>(null) }
-    var activeLessonIndex by remember { mutableIntStateOf(0) }
+    var activeLessonIndex by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(0) }
 
     // State controlling thumbnail vs active video playback
-    var isVideoStarted by remember { mutableStateOf(false) }
+    var isVideoStarted by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
 
     // State controlling Expandable Description
     var isDescExpanded by remember { mutableStateOf(false) }
@@ -198,7 +203,7 @@ fun CourseLessonsScreen(
                             }
                         }
 
-                        Column(horizontalAlignment = Alignment.End) {
+                        if (false) Column(horizontalAlignment = Alignment.End) {
                             Text(
                                 text = "$completedCount / ${totalLessons.coerceAtLeast(1)} Done",
                                 fontSize = 11.sp,
@@ -255,13 +260,348 @@ fun CourseLessonsScreen(
                         }
                     }
                 } else {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        // ── Video Player Card ─────────────────────────────
-                        item {
+                    val safeIndex = activeLessonIndex.coerceIn(0, lessons.lastIndex)
+                    val activeLesson = lessons.getOrNull(safeIndex)
+                    val rawVideoUrl = activeLesson?.videoUrl?.trim().orEmpty()
+
+                    if (isVideoStarted && rawVideoUrl.isNotBlank()) {
+                        Dialog(
+                            onDismissRequest = { isVideoStarted = false },
+                            properties = DialogProperties(
+                                usePlatformDefaultWidth = false,
+                                dismissOnBackPress = true,
+                                dismissOnClickOutside = false
+                            )
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(Color.Black)
+                            ) {
+                                val dialogContext = androidx.compose.ui.platform.LocalContext.current
+                                val isLandscape = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+                                Box(
+                                    modifier = if (isLandscape) {
+                                        Modifier
+                                            .fillMaxSize()
+                                            .background(Color.Black)
+                                    } else {
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .aspectRatio(16f / 9f)
+                                            .background(Color.Black)
+                                    }
+                                ) {
+                                    InAppVideoWebView(videoUrl = rawVideoUrl)
+                                    IconButton(
+                                        onClick = {
+                                            dialogContext.findActivity()?.requestedOrientation =
+                                                android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                                            isVideoStarted = false
+                                        },
+                                        modifier = Modifier
+                                            .align(Alignment.TopStart)
+                                            .padding(12.dp)
+                                            .clip(CircleShape)
+                                            .background(Color.Black.copy(alpha = 0.6f))
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                            contentDescription = "Close Video",
+                                            tint = Color.White
+                                        )
+                                    }
+                                    IconButton(
+                                        onClick = {
+                                            val act = dialogContext.findActivity()
+                                            act?.requestedOrientation = if (isLandscape) {
+                                                android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                                            } else {
+                                                android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                                            }
+                                        },
+                                        modifier = Modifier
+                                            .align(Alignment.TopEnd)
+                                            .padding(12.dp)
+                                            .clip(CircleShape)
+                                            .background(Color.Black.copy(alpha = 0.6f))
+                                    ) {
+                                        Text(
+                                            text = if (isLandscape) "⤢" else "⛶",
+                                            color = Color.White,
+                                            fontSize = 16.sp,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
+                                }
+
+                                if (!isLandscape) {
+                                var showComments by remember { mutableStateOf(false) }
+                                var isDescriptionExpanded by remember { mutableStateOf(false) }
+                                Surface(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .weight(1f),
+                                    shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+                                    color = Color.White
+                                ) {
+                                    Box(modifier = Modifier.fillMaxSize()) {
+                                        Column(
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .padding(16.dp),
+                                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                                        ) {
+                                        Text(
+                                            text = activeLesson?.title ?: "Lesson Video",
+                                            fontSize = 17.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = PlayerNavy
+                                        )
+                                        if (!activeLesson?.description.isNullOrBlank()) {
+                                            val descText = activeLesson?.description.orEmpty()
+                                            if (descText.length > 80) {
+                                                Text(
+                                                    text = if (isDescriptionExpanded) "View Less" else "Read More",
+                                                    fontSize = 12.5.sp,
+                                                    fontWeight = FontWeight.SemiBold,
+                                                    color = Color(0xFF4F46E5),
+                                                    modifier = Modifier.clickable {
+                                                        isDescriptionExpanded = !isDescriptionExpanded
+                                                    }
+                                                )
+                                            }
+                                            Text(
+                                                text = descText,
+                                                fontSize = 12.5.sp,
+                                                color = Color(0xFF475569),
+                                                lineHeight = 17.sp,
+                                                maxLines = if (isDescriptionExpanded) Int.MAX_VALUE else 2,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        }
+                                        // Next Lessons List below description
+                                        val upcomingLessons = lessons.drop(safeIndex + 1)
+                                        if (upcomingLessons.isNotEmpty()) {
+                                            androidx.compose.material3.HorizontalDivider(color = Color(0xFFE2E8F0))
+                                            Text(
+                                                text = "Next Lessons",
+                                                fontSize = 15.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = PlayerNavy
+                                            )
+                                            upcomingLessons.forEachIndexed { offset, nextLesson ->
+                                                val targetIndex = safeIndex + 1 + offset
+                                                Surface(
+                                                    shape = RoundedCornerShape(12.dp),
+                                                    color = Color(0xFFF8FAFC),
+                                                    border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .clickable {
+                                                            activeLessonIndex = targetIndex
+                                                            isDescriptionExpanded = false
+                                                        }
+                                                ) {
+                                                    Row(
+                                                        modifier = Modifier.padding(12.dp),
+                                                        verticalAlignment = Alignment.CenterVertically
+                                                    ) {
+                                                        Icon(
+                                                            imageVector = Icons.Default.PlayArrow,
+                                                            contentDescription = null,
+                                                            tint = Color(0xFF4F46E5),
+                                                            modifier = Modifier.size(20.dp)
+                                                        )
+                                                        Spacer(modifier = Modifier.width(10.dp))
+                                                        Text(
+                                                            text = nextLesson.title ?: "Lesson",
+                                                            fontSize = 13.sp,
+                                                            fontWeight = FontWeight.SemiBold,
+                                                            color = PlayerNavy,
+                                                            maxLines = 1,
+                                                            overflow = TextOverflow.Ellipsis
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        Spacer(modifier = Modifier.height(72.dp))
+                                    }
+
+                                    // Comments Overlay Sheet
+                                    if (showComments) {
+                                        Surface(
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .align(Alignment.BottomCenter),
+                                            shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+                                            color = Color.White,
+                                            shadowElevation = 8.dp
+                                        ) {
+                                            Column(
+                                                modifier = Modifier
+                                                    .fillMaxSize()
+                                                    .verticalScroll(rememberScrollState())
+                                                    .padding(16.dp),
+                                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                                            ) {
+                                            androidx.compose.material3.HorizontalDivider(color = Color(0xFFE2E8F0))
+                                            Box(
+                                                modifier = Modifier
+                                                    .align(Alignment.CenterHorizontally)
+                                                    .width(36.dp)
+                                                    .height(4.dp)
+                                                    .clip(RoundedCornerShape(50))
+                                                    .background(Color(0xFFCBD5E1))
+                                            )
+                                        Text(
+                                            text = "Comments",
+                                            fontSize = 15.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = PlayerNavy,
+                                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                                        )
+                                        val sampleComments = listOf(
+                                            Triple("Himanshu", "Where can I download the lecture notes PDF?", "14 likes"),
+                                            Triple("Sarojini", "Great explanation! Everything is crystal clear.", "8 likes"),
+                                            Triple("Aman", "When is the next live doubt session?", "5 likes")
+                                        )
+                                        sampleComments.forEach { (author, comment, likes) ->
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                verticalAlignment = Alignment.Top
+                                            ) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .size(30.dp)
+                                                        .clip(CircleShape)
+                                                        .background(Color(0xFFE0E7FF)),
+                                                    contentAlignment = Alignment.Center
+                                                ) {
+                                                    Text(
+                                                        text = author.take(1),
+                                                        fontSize = 12.sp,
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = Color(0xFF4338CA)
+                                                    )
+                                                }
+                                                Spacer(modifier = Modifier.width(10.dp))
+                                                Column(modifier = Modifier.weight(1f)) {
+                                                    Text(
+                                                        text = author,
+                                                        fontSize = 12.sp,
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        color = PlayerNavy
+                                                    )
+                                                    Text(
+                                                        text = comment,
+                                                        fontSize = 12.sp,
+                                                        color = Color(0xFF475569),
+                                                        lineHeight = 16.sp
+                                                    )
+                                                    Spacer(modifier = Modifier.height(2.dp))
+                                                    Text(
+                                                        text = "$likes • Reply",
+                                                        fontSize = 10.5.sp,
+                                                        color = Color(0xFF94A3B8)
+                                                    )
+                                            }
+                                        }
+                                        }
+                                        Spacer(modifier = Modifier.height(72.dp))
+                                    }
+                                }
+
+                                        }
+
+                                        Column(
+                                            modifier = Modifier
+                                                .align(Alignment.BottomEnd)
+                                                .padding(16.dp),
+                                            horizontalAlignment = Alignment.End,
+                                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                                        ) {
+                                            val localContext = androidx.compose.ui.platform.LocalContext.current
+                                            androidx.compose.material3.ExtendedFloatingActionButton(
+                                                onClick = {
+                                                    val intent = android.content.Intent(
+                                                        android.content.Intent.ACTION_VIEW,
+                                                        android.net.Uri.parse("https://ionox.in/lms/")
+                                                    )
+                                                    localContext.startActivity(intent)
+                                                },
+                                                containerColor = Color(0xFF16A34A),
+                                                contentColor = Color.White
+                                            ) {
+                                                Text(
+                                                    text = "Download Notes",
+                                                    fontSize = 12.5.sp,
+                                                    fontWeight = FontWeight.SemiBold
+                                                )
+                                            }
+                                            androidx.compose.material3.ExtendedFloatingActionButton(
+                                                onClick = { showComments = !showComments },
+                                                containerColor = PlayerNavy,
+                                                contentColor = Color.White
+                                            ) {
+                                                Text(
+                                                    text = if (showComments) "Hide Comments" else "Comments",
+                                                    fontSize = 12.5.sp,
+                                                    fontWeight = FontWeight.SemiBold
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                                }
+                            }
+                        }
+                    }
+
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        val courseThumb = courseData?.thumbnail?.trim().orEmpty()
+                        if (courseThumb.isNotBlank()) {
+                            val resolvedThumb = if (courseThumb.startsWith("http", ignoreCase = true)) {
+                                courseThumb
+                            } else {
+                                "https://ionox.in/${courseThumb.trimStart('/')}"
+                            }
+                            Card(
+                                shape = RoundedCornerShape(16.dp),
+                                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 10.dp)
+                            ) {
+                                coil.compose.AsyncImage(
+                                    model = resolvedThumb,
+                                    contentDescription = courseData?.title ?: "Course",
+                                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(170.dp)
+                                )
+                            }
+                        }
+
+                        Text(
+                            text = "Course Content",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = PlayerNavy,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+                        )
+
+                        LazyColumn(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(1f),
+                            contentPadding = PaddingValues(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                        // ── Video Player Card (hidden on list page) ─────────
+                        if (false) item {
                             val safeIndex = activeLessonIndex.coerceIn(0, lessons.lastIndex)
                             val activeLesson = lessons.getOrNull(safeIndex)
                             val rawVideoUrl = activeLesson?.videoUrl?.trim().orEmpty()
@@ -281,7 +621,114 @@ fun CourseLessonsScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         if (isVideoStarted && rawVideoUrl.isNotBlank()) {
-                                            InAppVideoWebView(videoUrl = rawVideoUrl)
+                                            Dialog(
+                                                onDismissRequest = { isVideoStarted = false },
+                                                properties = DialogProperties(
+                                                    usePlatformDefaultWidth = false,
+                                                    dismissOnBackPress = true,
+                                                    dismissOnClickOutside = false
+                                                )
+                                            ) {
+                                                Column(
+                                                    modifier = Modifier
+                                                        .fillMaxSize()
+                                                        .background(Color.Black)
+                                                ) {
+                                                    // Top 16:9 Video Player
+                                                    Box(
+                                                        modifier = Modifier
+                                                            .fillMaxWidth()
+                                                            .aspectRatio(16f / 9f)
+                                                            .background(Color.Black)
+                                                    ) {
+                                                        InAppVideoWebView(videoUrl = rawVideoUrl)
+                                                        IconButton(
+                                                            onClick = { isVideoStarted = false },
+                                                            modifier = Modifier
+                                                                .align(Alignment.TopStart)
+                                                                .padding(12.dp)
+                                                                .clip(CircleShape)
+                                                                .background(Color.Black.copy(alpha = 0.6f))
+                                                        ) {
+                                                            Icon(
+                                                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                                                contentDescription = "Close Video",
+                                                                tint = Color.White
+                                                            )
+                                                        }
+                                                    }
+
+                                                    // Instagram-style Comments & Doubt Solving Sheet
+                                                    Surface(
+                                                        modifier = Modifier
+                                                            .fillMaxWidth()
+                                                            .weight(1f),
+                                                        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+                                                        color = Color.White
+                                                    ) {
+                                                        Column(
+                                                            modifier = Modifier
+                                                                .fillMaxSize()
+                                                                .padding(16.dp),
+                                                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                                                        ) {
+                                                            Text(
+                                                                text = "Comments & 24x7 Doubt Solving",
+                                                                fontSize = 15.sp,
+                                                                fontWeight = FontWeight.Bold,
+                                                                color = PlayerNavy
+                                                            )
+                                                            val sampleComments = listOf(
+                                                                Triple("Himanshu", "Where can I download the lecture notes PDF?", "14 likes"),
+                                                                Triple("Sarojini", "Great explanation! Everything is crystal clear.", "8 likes"),
+                                                                Triple("Aman", "When is the next live doubt session?", "5 likes")
+                                                            )
+                                                            sampleComments.forEach { (author, comment, likes) ->
+                                                                Row(
+                                                                    modifier = Modifier.fillMaxWidth(),
+                                                                    verticalAlignment = Alignment.Top
+                                                                ) {
+                                                                    Box(
+                                                                        modifier = Modifier
+                                                                            .size(30.dp)
+                                                                            .clip(CircleShape)
+                                                                            .background(Color(0xFFE0E7FF)),
+                                                                        contentAlignment = Alignment.Center
+                                                                    ) {
+                                                                        Text(
+                                                                            text = author.take(1),
+                                                                            fontSize = 12.sp,
+                                                                            fontWeight = FontWeight.Bold,
+                                                                            color = Color(0xFF4338CA)
+                                                                        )
+                                                                    }
+                                                                    Spacer(modifier = Modifier.width(10.dp))
+                                                                    Column(modifier = Modifier.weight(1f)) {
+                                                                        Text(
+                                                                            text = author,
+                                                                            fontSize = 12.sp,
+                                                                            fontWeight = FontWeight.SemiBold,
+                                                                            color = PlayerNavy
+                                                                        )
+                                                                        Text(
+                                                                            text = comment,
+                                                                            fontSize = 12.sp,
+                                                                            color = Color(0xFF475569),
+                                                                            lineHeight = 16.sp
+                                                                        )
+                                                                        Spacer(modifier = Modifier.height(2.dp))
+                                                                        Text(
+                                                                            text = "$likes • Reply",
+                                                                            fontSize = 10.5.sp,
+                                                                            color = Color(0xFF94A3B8)
+                                                                        )
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
                                         } else {
                                             // Thumbnail Overlay before Video Play
                                             Box(
@@ -438,14 +885,6 @@ fun CourseLessonsScreen(
                         }
 
                         // ── Playlist Header ───────────────────────────────
-                        item {
-                            Text(
-                                text = "Course Content ($totalLessons ${if (totalLessons == 1) "Lesson" else "Lessons"})",
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = PlayerNavy
-                            )
-                        }
 
                         // ── Playlist ──────────────────────────────────────
                         itemsIndexed(lessons) { index, lesson ->
@@ -457,7 +896,7 @@ fun CourseLessonsScreen(
                                     .fillMaxWidth()
                                     .clickable {
                                         activeLessonIndex = index
-                                        isVideoStarted = false // Show thumbnail on new lesson selection
+                                        isVideoStarted = true
                                         isDescExpanded = false
                                     },
                                 shape = RoundedCornerShape(12.dp),
@@ -532,6 +971,7 @@ fun CourseLessonsScreen(
                             }
                         }
                     }
+                    }
                 }
             }
         }
@@ -566,11 +1006,25 @@ fun InAppVideoWebView(videoUrl: String) {
         modifier = Modifier.fillMaxSize(),
         factory = { context ->
             WebView(context).apply {
+                layoutParams = android.view.ViewGroup.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT
+                )
+                setBackgroundColor(android.graphics.Color.BLACK)
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
                 settings.allowFileAccess = true
+                settings.loadWithOverviewMode = true
+                settings.useWideViewPort = true
+                settings.mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
                 settings.mediaPlaybackRequiresUserGesture = false
-                settings.userAgentString = "Mozilla/5.0 (Linux; Android 10; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+                settings.javaScriptCanOpenWindowsAutomatically = true
+                android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                settings.userAgentString = if (embedUrl.contains("drive.google.com")) {
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                } else {
+                    "Mozilla/5.0 (Linux; Android 10; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+                }
 
                 webViewClient = object : WebViewClient() {
                     override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
@@ -604,6 +1058,12 @@ fun InAppVideoWebView(videoUrl: String) {
     )
 }
 
+private tailrec fun android.content.Context.findActivity(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
 fun formatEmbedVideoUrl(url: String): String {
     if (url.isBlank()) return "about:blank"
     val trimmed = url.trim()
@@ -621,6 +1081,14 @@ fun formatEmbedVideoUrl(url: String): String {
         }
         trimmed.contains("youtu.be/") -> {
             val videoId = trimmed.substringAfter("youtu.be/").substringBefore("?")
+            "https://www.youtube-nocookie.com/embed/$videoId?autoplay=1&rel=0"
+        }
+        trimmed.contains("youtube.com/live/") -> {
+            val videoId = trimmed.substringAfter("youtube.com/live/").substringBefore("?")
+            "https://www.youtube-nocookie.com/embed/$videoId?autoplay=1&rel=0"
+        }
+        trimmed.contains("youtube.com/shorts/") -> {
+            val videoId = trimmed.substringAfter("youtube.com/shorts/").substringBefore("?")
             "https://www.youtube-nocookie.com/embed/$videoId?autoplay=1&rel=0"
         }
         trimmed.contains("vimeo.com/") -> {

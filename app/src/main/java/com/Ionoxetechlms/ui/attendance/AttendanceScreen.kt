@@ -322,7 +322,10 @@ fun AttendanceStatCard(
 
 @Composable
 fun AttendanceRecordCard(record: AttendanceRecord) {
-    val isPresent = (record.status?.lowercase() == "present")
+    val statusLower = record.status?.lowercase()?.trim() ?: ""
+    val isPresent = (statusLower == "present")
+    val isLate = (statusLower == "late")
+    val isAbsent = (statusLower == "absent")
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -350,18 +353,46 @@ fun AttendanceRecordCard(record: AttendanceRecord) {
                     fontSize = 12.sp,
                     color = LightMuted
                 )
+                if (!record.joinTime.isNullOrBlank()) {
+                    Text(
+                        text = "Joined: ${record.joinTime} • Left: ${record.leftTime ?: "--"}",
+                        fontSize = 11.sp,
+                        color = Color(0xFF475569),
+                        fontWeight = FontWeight.Medium
+                    )
+                }
             }
 
             Surface(
                 shape = RoundedCornerShape(100.dp),
-                color = if (isPresent) LightGreenSoft else Color(0xFFFEF2F2),
-                border = BorderStroke(1.dp, if (isPresent) Color(0x3316A34A) else Color(0x33DC2626))
+                color = when {
+                    isPresent -> LightGreenSoft
+                    isLate -> Color(0xFFFFEDD5)
+                    isAbsent -> Color(0xFFFEF2F2)
+                    else -> Color(0xFFFEF3C7)
+                },
+                border = BorderStroke(1.dp, when {
+                    isPresent -> Color(0x3316A34A)
+                    isLate -> Color(0x33EA580C)
+                    isAbsent -> Color(0x33DC2626)
+                    else -> Color(0x33D97706)
+                })
             ) {
                 Text(
-                    text = if (isPresent) "PRESENT" else "ABSENT",
+                    text = when {
+                        isPresent -> "PRESENT"
+                        isLate -> "LATE"
+                        isAbsent -> "ABSENT"
+                        else -> "HOLIDAY"
+                    },
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
-                    color = if (isPresent) ProfessionalGreen else RedAccent,
+                    color = when {
+                        isPresent -> ProfessionalGreen
+                        isLate -> Color(0xFFEA580C)
+                        isAbsent -> RedAccent
+                        else -> Color(0xFFD97706)
+                    },
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                 )
             }

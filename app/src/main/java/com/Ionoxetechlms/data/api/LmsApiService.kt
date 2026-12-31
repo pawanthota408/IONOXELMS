@@ -40,7 +40,8 @@ interface LmsApiService {
 
     @GET("api/mycourses")
     suspend fun getMyCourses(
-        @Query("student_id") studentId: Int
+        @Query("student_id") studentId: Int,
+        @Query("all") all: Int? = null
     ): Response<DashboardResponse>
 
     @GET("api/attendance")
@@ -53,7 +54,7 @@ interface LmsApiService {
         @Query("student_id") studentId: Int
     ): Response<AssignmentListResponse>
 
-    @GET("api/assignment_detail")
+    @GET("api/assignment_detail.php")
     suspend fun getAssignmentDetail(
         @Query("student_id") studentId: Int,
         @Query("assignment_id") assignmentId: Int
@@ -63,6 +64,11 @@ interface LmsApiService {
     suspend fun submitAssignment(
         @Body request: AssignmentSubmitRequest
     ): Response<AssignmentSubmitResponse>
+
+    @POST("api/run_code.php")
+    suspend fun runCode(
+        @Body request: RunCodeRequest
+    ): Response<RunCodeResponse>
 
     @GET("api/profile")
     suspend fun getProfile(
@@ -90,4 +96,13 @@ interface LmsApiService {
         @Query("course_id") courseId: Int,
         @Query("student_id") studentId: Int
     ): Response<CourseLessonsResponse>
+    @GET("api/student_notes.php")
+    suspend fun getStudentNotes(
+        @Query("student_id") studentId: Int
+    ): Response<com.google.gson.JsonObject>
+
+    @POST("api/student_notes.php")
+    suspend fun saveStudentNote(
+        @Body body: Map<String, @JvmSuppressWildcards Any>
+    ): Response<com.google.gson.JsonObject>
 }

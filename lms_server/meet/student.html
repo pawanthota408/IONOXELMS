@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LMS Webinar - Student</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    /* Video Area */
+    #videoContainer {
+      width: 100%;
+      height: calc(100vh - 60px);
+      background: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Button Row */
+    #actionBar {
+      display: flex;
+      gap: 10px;
+      padding: 8px 14px;
+      justify-content: flex-end;
+      align-items: center;
+      background: rgba(0,0,0,0.1);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .action-btn {
+      background: var(--brand-primary);
+      color: white;
+      padding: 6px 12px;
+      font-size: 14px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Floating Panels */
+    .panel {
+      width: 300px;
+      height: 260px;
+      position: absolute;
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow);
+      display: none;
+      overflow-y: auto;
+      font-size: 13px;
+      z-index: 10;
+    }
+
+    #chatPanel { right: 10px; bottom: 70px; }
+    #qaPanel { left: 10px; bottom: 70px; }
+
+    .panel-title {
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: var(--brand-primary);
+    }
+
+    .qa-question {
+      margin: 8px 0;
+      padding: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .qa-answer-public {
+      color: var(--brand-primary);
+    }
+
+    .qa-answer-private {
+      color: #f3c623; /* subtle gold for private */
+    }
+
+    @media (max-width: 600px) {
+      #actionBar {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .panel {
+        width: 90%;
+        left: 5%;
+        right: 5%;
+        bottom: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VIDEO -->
+  <div id="videoContainer">
+    <video id="webinarVideo" autoplay playsinline></video>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div id="actionBar">
+    <button id="chatBtn" class="action-btn">Chat 💬</button>
+    <button id="qaBtn" class="action-btn">Q&A ❓</button>
+    <button id="handBtn" class="action-btn">Raise Hand ✋</button>
+    <button id="micBtn" class="action-btn">Request Mic 🎤</button>
+    <button id="screenBtn" class="action-btn">Request Screen 🖥</button>
+  </div>
+
+  <!-- CHAT PANEL -->
+  <div id="chatPanel" class="panel">
+    <div class="panel-title">Chat</div>
+    <div id="chatMessages"></div>
+    <input id="chatInput" placeholder="Type..." style="width:100%;margin-top:6px;">
+    <button id="chatSend" class="btn" style="margin-top:6px;width:100%;">Send</button>
+  </div>
+
+  <!-- Q&A PANEL -->
+  <div id="qaPanel" class="panel">
+    <div class="panel-title">Questions</div>
+    <div id="qaList"></div>
+    <input id="qaInput" placeholder="Ask a question..." style="width:100%;margin-top:6px;">
+    <button id="qaSend" class="btn" style="margin-top:6px;width:100%;">Submit Question</button>
+  </div>
+
+  <script type="module">
+    import { db, dbRef } from "./firebase-config.js";
+    import { onValue, push, update } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    const roomId = "main-webinar-room";
+    
+    /* PANEL TOGGLES */
+    chatBtn.onclick = () => chatPanel.style.display = (chatPanel.style.display === "none" || chatPanel.style.display === "") ? "block" : "none";
+    qaBtn.onclick = () => qaPanel.style.display = (qaPanel.style.display === "none" || qaPanel.style.display === "") ? "block" : "none";
+
+    /* PLACEHOLDER: WebRTC receive stream will be wired here later */
+  </script>
+
+</body>
+</html>

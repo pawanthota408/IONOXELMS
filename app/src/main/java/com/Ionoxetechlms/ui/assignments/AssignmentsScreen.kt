@@ -3,6 +3,7 @@ package com.Ionoxetechlms.ui.assignments
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,9 +26,13 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.TabRow
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.TabRowDefaults
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -113,12 +118,71 @@ fun AssignmentsScreen(
                 CircularProgressIndicator(color = ProfessionalGreen)
             }
         } else {
+            var showCompletedDropdown by remember { mutableStateOf(false) }
+            var selectedFilter by remember { mutableStateOf("All") } // All, Tasks, Projects
+            androidx.activity.compose.BackHandler(enabled = showCompletedDropdown) {
+                showCompletedDropdown = false
+            }
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
 
+
+                // Hero Header Banner (matching Home & Courses EdTech style)
+                item {
+                    Card(
+                        shape = RoundedCornerShape(16.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(
+                                    brush = androidx.compose.ui.graphics.Brush.linearGradient(
+                                        colors = listOf(
+                                            Color(0xFF4338CA),
+                                            Color(0xFF7C3AED),
+                                            Color(0xFFF97316)
+                                        )
+                                    )
+                                )
+                                .padding(18.dp)
+                        ) {
+                            Column {
+                                Surface(
+                                    shape = RoundedCornerShape(50),
+                                    color = Color(0xFFFACC15).copy(alpha = 0.22f),
+                                    border = BorderStroke(1.dp, Color(0xFFFDE047).copy(alpha = 0.55f))
+                                ) {
+                                    Text(
+                                        text = "ASSESSMENTS & TASKS",
+                                        fontSize = 9.5.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = 0.8.sp,
+                                        color = Color(0xFFFEF08A),
+                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
+                                    )
+                                }
+                                Spacer(modifier = Modifier.height(10.dp))
+                                Text(
+                                    text = "Assignments & Quizzes",
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = "$submittedCount submitted • $openCount live now",
+                                    fontSize = 12.sp,
+                                    color = Color.White.copy(alpha = 0.88f)
+                                )
+                            }
+                        }
+                    }
+                }
 
                 // Stats Row (4 summary cards)
                 item {
@@ -133,34 +197,48 @@ fun AssignmentsScreen(
                     }
                 }
 
-                // Tab Row (MCQ vs Descriptive)
+                // Filter Chips Row (All | Tasks | Projects)
                 item {
-                    TabRow(
-                        selectedTabIndex = selectedTab,
-                        containerColor = Color.White,
-                        contentColor = BrandOrange,
-                        indicator = { tabPositions ->
-                            TabRowDefaults.SecondaryIndicator(
-                                Modifier.tabIndicatorOffset(tabPositions[selectedTab]),
-                                color = BrandOrange
-                            )
-                        }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Tab(
-                            selected = selectedTab == 0,
-                            onClick = { selectedTab = 0 },
-                            text = { Text("MCQ (${mcqList.size})", fontWeight = FontWeight.Bold) }
-                        )
-                        Tab(
-                            selected = selectedTab == 1,
-                            onClick = { selectedTab = 1 },
-                            text = { Text("Descriptive (${projList.size})", fontWeight = FontWeight.Bold) }
-                        )
+                        listOf("All", "Tasks", "Projects").forEach { filter ->
+                            val isSelected = selectedFilter == filter
+                            Surface(
+                                shape = RoundedCornerShape(50),
+                                color = if (isSelected) Color(0xFF4F46E5) else Color.White,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (isSelected) Color(0xFF4F46E5) else Color(0xFFE2E8F0)
+                                ),
+                                modifier = Modifier.clickable { selectedFilter = filter }
+                            ) {
+                                Text(
+                                    text = filter,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = if (isSelected) Color.White else NavyDark,
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
+                                )
+                            }
+                        }
                     }
                 }
 
-                // Assignment List
-                if (activeList.isEmpty()) {
+                val filteredList = when (selectedFilter) {
+                    "Tasks" -> mcqList
+                    "Projects" -> projList
+                    else -> list
+                }
+                val courseNames = listOf("All Courses") + filteredList.mapNotNull { it.courseName?.takeIf { c -> c.isNotBlank() } }.distinct()
+                val pendingOrOpen = filteredList
+                    .filter { it.state.equals("OPEN", ignoreCase = true) }
+                    .sortedBy { it.dueDate ?: "9999-12-31" }
+                val completedList = filteredList.filter { !it.state.equals("OPEN", ignoreCase = true) }
+
+                // Single Deadline-Sorted Assignment List (MCQ + Descriptive)
+                if (pendingOrOpen.isEmpty()) {
                     item {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
@@ -168,7 +246,7 @@ fun AssignmentsScreen(
                             colors = CardDefaults.cardColors(containerColor = Color.White)
                         ) {
                             Text(
-                                text = if (selectedTab == 0) "No MCQ Assignments Yet" else "No Descriptive Projects Yet",
+                                text = "No Pending Assignments or Projects",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = NavyDark,
@@ -177,18 +255,57 @@ fun AssignmentsScreen(
                         }
                     }
                 } else {
-                    items(activeList) { assignment ->
+                    items(pendingOrOpen) { assignment ->
                         AssignmentCard(
                             item = assignment,
                             onClick = {
-                                if (assignment.id > 0) {
-                                    onAssignmentClick(assignment.id, assignment.state.lowercase())
-                                } else {
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://ionox.in/lms/student/assignments.php"))
-                                    context.startActivity(intent)
-                                }
+                                onAssignmentClick(assignment.id, assignment.state.lowercase())
                             }
                         )
+                    }
+                }
+
+                // Collapsible Completed Tasks Dropdown
+                if (completedList.isNotEmpty()) {
+                    item {
+                        Card(
+                            shape = RoundedCornerShape(12.dp),
+                            colors = CardDefaults.cardColors(containerColor = Color.White),
+                            border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { showCompletedDropdown = !showCompletedDropdown }
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "Completed & Expired (${completedList.size})",
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = NavyDark
+                                )
+                                Text(
+                                    text = if (showCompletedDropdown) "▲" else "▼",
+                                    fontSize = 12.sp,
+                                    color = Color(0xFF64748B)
+                                )
+                            }
+                        }
+                    }
+                    if (showCompletedDropdown) {
+                        items(completedList) { assignment ->
+                            AssignmentCard(
+                                item = assignment,
+                                onClick = {
+                                    onAssignmentClick(assignment.id, assignment.state.lowercase())
+                                }
+                            )
+                        }
                     }
                 }
             }

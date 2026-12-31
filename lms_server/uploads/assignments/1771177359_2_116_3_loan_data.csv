@@ -1,0 +1,601 @@
+Gender,Married,Education,ApplicantIncome,CoapplicantIncome,LoanAmount,Credit_History,Property_Area,Loan_Status
+Male,Yes,Graduate,18031,12466,347.0,,Urban,Approved
+Female,Yes,Graduate,46357,28803,275.0,1.0,Rural,Approved
+Male,Yes,Graduate,11642,18230,469.0,1.0,Rural,Approved
+Male,Yes,Graduate,49855,17862,464.0,1.0,Urban,Approved
+Male,Yes,Graduate,11366,31259,368.0,1.0,Urban,Rejected
+Male,Yes,Graduate,71567,33539,76.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,65527,21909,420.0,0.0,Urban,Rejected
+Female,Yes,Graduate,59406,30795,499.0,1.0,Urban,Approved
+Male,Yes,Graduate,29638,8770,57.0,1.0,Rural,Rejected
+Male,No,Not Graduate,31456,11093,695.0,1.0,Urban,Approved
+Male,Yes,Graduate,77795,193,572.0,1.0,Rural,Rejected
+Female,No,Graduate,6939,34775,110.0,1.0,Urban,Approved
+Female,Yes,Graduate,48741,17569,224.0,,Semiurban,Approved
+Male,Yes,Not Graduate,44033,11190,446.0,1.0,Urban,Rejected
+Male,No,Graduate,29770,32327,577.0,1.0,Urban,Approved
+Male,No,Graduate,80315,20389,567.0,1.0,Urban,Approved
+Male,Yes,Graduate,40779,2261,167.0,1.0,Rural,Approved
+Male,Yes,Graduate,25388,28369,497.0,1.0,Semiurban,Approved
+Male,No,Graduate,19130,26512,694.0,0.0,Urban,Approved
+Male,No,Graduate,62563,6716,250.0,1.0,Rural,Approved
+,Yes,Not Graduate,36644,21259,13.0,1.0,Semiurban,Approved
+,Yes,Graduate,53661,28933,604.0,1.0,Rural,Rejected
+Male,,Graduate,78860,4378,369.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,52479,19835,467.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,8479,29033,256.0,1.0,Urban,Rejected
+Male,Yes,Graduate,27689,24000,574.0,1.0,Rural,Approved
+Male,Yes,Graduate,44100,10332,681.0,1.0,Rural,Approved
+Male,No,Graduate,61060,2800,430.0,0.0,Urban,Approved
+Male,Yes,Not Graduate,79540,29538,23.0,,Urban,Approved
+Male,Yes,Graduate,63058,30119,581.0,1.0,Semiurban,Rejected
+Male,No,Not Graduate,8410,8333,130.0,1.0,Semiurban,Approved
+Male,No,Graduate,59213,5410,285.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,48357,17839,566.0,1.0,Urban,Approved
+Female,Yes,Graduate,36464,30519,461.0,1.0,Rural,Approved
+Female,Yes,Graduate,26727,5808,398.0,1.0,Rural,Approved
+Female,Yes,Graduate,7478,6796,302.0,1.0,Semiurban,Approved
+Male,Yes,Not Graduate,18653,21180,582.0,1.0,Urban,Rejected
+Male,Yes,Graduate,61265,17709,606.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,40571,17543,454.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,71019,37418,218.0,1.0,Rural,Rejected
+Male,Yes,Not Graduate,11003,29075,598.0,1.0,Rural,Approved
+Male,Yes,Graduate,62203,37755,310.0,1.0,Urban,Rejected
+Male,Yes,Graduate,65879,37465,231.0,1.0,Urban,Rejected
+Female,Yes,Not Graduate,59366,30502,11.0,1.0,Rural,Rejected
+Male,Yes,Graduate,18405,16724,526.0,1.0,Semiurban,Rejected
+Male,No,Graduate,47338,3828,101.0,0.0,Urban,Approved
+Male,Yes,Graduate,59779,17087,528.0,1.0,Rural,Rejected
+Male,No,Graduate,28306,12605,436.0,1.0,Urban,Approved
+Male,No,Not Graduate,46500,31337,501.0,0.0,Urban,Rejected
+Male,Yes,Graduate,23668,5482,243.0,1.0,Urban,Rejected
+Female,Yes,Not Graduate,71619,27005,628.0,1.0,Rural,Rejected
+Male,Yes,Graduate,40214,22760,169.0,1.0,Semiurban,Rejected
+Female,Yes,Graduate,55593,5463,339.0,1.0,Semiurban,Approved
+Female,No,Graduate,56919,4912,341.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,50645,4648,58.0,1.0,Urban,Approved
+Female,Yes,Graduate,78925,33623,531.0,1.0,Rural,Rejected
+Male,Yes,Graduate,79311,35634,676.0,1.0,Urban,Approved
+Male,Yes,Graduate,3961,3112,500.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,15791,22054,590.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,48304,4492,689.0,1.0,Rural,Approved
+Male,Yes,Graduate,78471,22207,280.0,1.0,Urban,Rejected
+Male,No,Not Graduate,66446,15114,588.0,1.0,Semiurban,Approved
+Female,Yes,Graduate,62832,34285,260.0,1.0,Rural,Approved
+Male,Yes,Graduate,79294,16018,568.0,1.0,Urban,Approved
+Male,Yes,Graduate,32341,21386,98.0,1.0,Urban,Rejected
+Male,Yes,Graduate,50258,17740,454.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,77772,8210,340.0,1.0,Semiurban,Approved
+Female,Yes,Graduate,39143,12743,147.0,1.0,Urban,Approved
+Male,Yes,Graduate,51908,6588,365.0,0.0,Urban,Approved
+Female,Yes,Graduate,45450,3311,609.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,58349,22432,282.0,1.0,Urban,Approved
+Male,No,Not Graduate,29544,33755,27.0,,Semiurban,Approved
+Male,Yes,Graduate,17497,3321,319.0,1.0,Urban,Rejected
+Female,Yes,Graduate,25411,15812,162.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,57033,37383,398.0,1.0,Rural,Approved
+Male,No,Graduate,16071,13146,268.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,59441,13654,628.0,0.0,Semiurban,Approved
+Male,Yes,Not Graduate,59505,35820,579.0,1.0,Rural,Approved
+Male,No,Graduate,60212,726,133.0,1.0,Urban,Approved
+Male,No,Graduate,45041,3760,362.0,1.0,Rural,Approved
+Female,No,Graduate,24887,22190,281.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,50408,1875,627.0,1.0,Urban,Approved
+Male,Yes,Graduate,14557,23377,253.0,1.0,Rural,Approved
+Male,No,Graduate,65528,4033,,1.0,Urban,Rejected
+Male,No,Graduate,57231,38211,255.0,1.0,Urban,Approved
+Male,Yes,Graduate,26358,17373,528.0,1.0,Rural,Approved
+Male,Yes,Graduate,50189,3744,149.0,1.0,Urban,Approved
+Male,Yes,Graduate,46138,24995,370.0,1.0,Rural,Approved
+Female,No,Graduate,47986,16977,16.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,22067,32402,486.0,1.0,Urban,Approved
+Male,Yes,Graduate,31239,34542,360.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,59304,10651,503.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,5254,33703,614.0,1.0,Urban,Approved
+Male,Yes,Graduate,28544,13395,435.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,68760,29808,47.0,1.0,Urban,Approved
+Male,Yes,Graduate,68412,36576,601.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,10206,16715,195.0,0.0,Semiurban,Rejected
+Male,Yes,Graduate,10394,24306,604.0,1.0,Rural,Approved
+Male,Yes,Graduate,19537,19086,608.0,1.0,Urban,Approved
+Male,Yes,Graduate,53112,14376,101.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,31225,5889,94.0,1.0,Semiurban,Approved
+Male,Yes,Not Graduate,7426,37822,52.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,10996,36636,145.0,1.0,Rural,Approved
+Male,Yes,Graduate,57947,20584,429.0,0.0,Semiurban,Approved
+Female,Yes,Graduate,31306,34610,82.0,1.0,Semiurban,Approved
+Male,No,Not Graduate,42821,10058,556.0,1.0,Urban,Approved
+Male,Yes,Graduate,66595,9101,621.0,0.0,Urban,Approved
+Male,No,Not Graduate,24156,12497,520.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,56647,4658,164.0,1.0,Semiurban,Approved
+Male,No,Not Graduate,51166,11381,263.0,0.0,Urban,Rejected
+Male,No,Graduate,40287,17154,179.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,64446,19539,178.0,1.0,Rural,Rejected
+Female,Yes,Graduate,23227,11777,330.0,1.0,Rural,Approved
+Female,Yes,Not Graduate,69556,34396,575.0,1.0,Rural,Approved
+Male,Yes,Graduate,4581,30373,464.0,1.0,Rural,Approved
+Female,No,Graduate,35696,33154,611.0,1.0,Rural,Approved
+Female,No,Graduate,38235,6031,621.0,1.0,Rural,Approved
+Male,No,Graduate,26998,27997,163.0,1.0,Rural,Approved
+Female,Yes,Graduate,78365,6439,357.0,1.0,Urban,Approved
+Male,No,Graduate,33156,22785,459.0,1.0,Rural,Approved
+Female,No,Graduate,69195,13392,661.0,1.0,Rural,Rejected
+Female,Yes,Graduate,39400,28669,181.0,0.0,Rural,Rejected
+Male,Yes,Not Graduate,49201,28939,18.0,1.0,Semiurban,Approved
+Male,No,Graduate,20533,2282,273.0,,Urban,Approved
+Male,Yes,Not Graduate,12305,34624,446.0,1.0,Urban,Approved
+Male,No,Graduate,37351,24364,255.0,1.0,Urban,Approved
+Female,Yes,Graduate,28332,1998,675.0,1.0,Rural,Approved
+Female,No,Not Graduate,64937,31705,554.0,1.0,Rural,Rejected
+Male,Yes,Graduate,15444,38244,507.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,21373,9428,137.0,0.0,Urban,Approved
+Male,Yes,Graduate,41872,37437,680.0,1.0,Rural,Approved
+Male,No,Graduate,16879,12336,609.0,1.0,Urban,Rejected
+Male,No,Graduate,38251,9342,613.0,1.0,Semiurban,Approved
+Male,Yes,Not Graduate,6610,39832,335.0,1.0,Semiurban,Approved
+Female,Yes,Not Graduate,55841,7446,412.0,1.0,Semiurban,Rejected
+Male,No,Graduate,13587,38392,637.0,1.0,Urban,Approved
+Male,Yes,Graduate,25262,7461,614.0,1.0,Rural,Rejected
+Male,No,Graduate,11096,34587,683.0,0.0,Rural,Approved
+Male,Yes,Graduate,19813,10516,619.0,0.0,Semiurban,Rejected
+Female,Yes,Graduate,68049,13749,633.0,0.0,Rural,Approved
+Female,Yes,Graduate,25205,17514,367.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,68864,35426,611.0,1.0,Urban,Rejected
+Male,No,Not Graduate,74945,36268,25.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,80145,24950,282.0,1.0,Urban,Approved
+Male,Yes,Graduate,3523,34888,693.0,1.0,Semiurban,Approved
+Male,No,Graduate,61296,36788,124.0,1.0,Rural,Approved
+Male,Yes,Graduate,65929,10213,99.0,1.0,Rural,Approved
+Male,Yes,Graduate,63127,36027,90.0,0.0,Semiurban,Approved
+Male,No,Not Graduate,35348,28011,332.0,1.0,Rural,Approved
+Male,Yes,Graduate,39304,34591,122.0,1.0,Rural,Approved
+Female,Yes,Not Graduate,16879,17858,66.0,1.0,Rural,Approved
+Male,No,Graduate,61164,18626,162.0,1.0,Urban,Approved
+Male,Yes,Graduate,29266,13467,412.0,1.0,Rural,Rejected
+Male,,Graduate,69599,39758,636.0,,Urban,Rejected
+Female,Yes,Graduate,37560,3134,274.0,0.0,Semiurban,Rejected
+Male,No,Not Graduate,70622,16743,323.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,17587,15434,49.0,1.0,Rural,Approved
+Male,Yes,Graduate,50368,10233,113.0,1.0,Rural,Approved
+Male,No,Graduate,24725,1141,201.0,1.0,Semiurban,Approved
+Male,No,Graduate,8143,18019,409.0,1.0,Urban,Approved
+Male,Yes,Not Graduate,38227,20384,286.0,1.0,Urban,Approved
+Male,Yes,Graduate,12505,36129,362.0,1.0,Rural,Approved
+Male,Yes,Graduate,67197,22967,588.0,1.0,Semiurban,Rejected
+Male,No,Graduate,17529,11172,264.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,15726,16390,659.0,1.0,Semiurban,Approved
+Female,Yes,Graduate,65146,3267,669.0,1.0,Semiurban,Approved
+Male,No,Graduate,62103,39332,107.0,1.0,Semiurban,Approved
+Male,No,Not Graduate,30231,26167,596.0,1.0,Urban,Rejected
+Male,Yes,Graduate,70426,21312,290.0,1.0,Urban,Approved
+Male,No,Graduate,7497,27840,411.0,1.0,Urban,Approved
+Male,Yes,Not Graduate,57006,18990,117.0,1.0,Rural,Approved
+Male,No,Graduate,79729,5906,207.0,1.0,Semiurban,Approved
+Male,Yes,Not Graduate,51315,17297,311.0,1.0,Rural,Approved
+Male,Yes,Graduate,43592,2011,335.0,1.0,Semiurban,Rejected
+Male,No,Graduate,64039,11738,162.0,1.0,Urban,Rejected
+Male,Yes,Not Graduate,67577,28797,560.0,0.0,Rural,Rejected
+Male,Yes,Graduate,23317,11120,653.0,1.0,Urban,Approved
+Male,No,Graduate,39361,8767,413.0,1.0,Semiurban,Rejected
+Female,No,Graduate,14928,22852,470.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,45434,13703,140.0,1.0,Semiurban,Approved
+Male,No,Graduate,11758,929,92.0,1.0,Urban,Approved
+Male,Yes,Graduate,59275,11951,407.0,1.0,Semiurban,Approved
+Female,Yes,Not Graduate,6969,26039,636.0,1.0,Urban,Approved
+Female,Yes,Graduate,30354,29504,117.0,1.0,Rural,Rejected
+Male,Yes,Graduate,7756,17438,229.0,1.0,Semiurban,Approved
+Male,No,Graduate,77756,5744,561.0,1.0,Semiurban,Approved
+Female,Yes,Graduate,35437,18284,376.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,3151,39748,155.0,1.0,Rural,Rejected
+Male,Yes,Not Graduate,51788,7069,120.0,1.0,Semiurban,Rejected
+Male,No,Graduate,26551,19799,623.0,1.0,Urban,Rejected
+Male,Yes,Graduate,28886,33210,566.0,1.0,Urban,Approved
+Female,Yes,Graduate,76554,28226,502.0,0.0,Semiurban,Approved
+Female,Yes,Graduate,17684,4652,513.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,35287,24323,,1.0,Rural,Approved
+Male,Yes,Graduate,23121,7597,279.0,1.0,Rural,Approved
+Male,No,Not Graduate,77064,37226,429.0,1.0,Rural,Approved
+Male,No,Graduate,79484,6591,375.0,1.0,Semiurban,Approved
+Female,Yes,Graduate,61292,25833,288.0,1.0,Rural,Rejected
+Female,No,Graduate,46753,11826,291.0,1.0,Rural,Approved
+Male,No,Graduate,35551,26417,48.0,0.0,Urban,Approved
+Male,No,Graduate,51311,18693,197.0,1.0,Rural,Approved
+Male,Yes,Graduate,31947,14138,172.0,1.0,Urban,Rejected
+Male,Yes,Graduate,31754,2169,544.0,1.0,Urban,Rejected
+Female,Yes,Graduate,58918,18556,544.0,1.0,Rural,Rejected
+Male,Yes,Graduate,15972,22052,12.0,1.0,Urban,Rejected
+Male,No,Graduate,4971,6313,298.0,1.0,Semiurban,Approved
+Male,No,Not Graduate,9829,8315,441.0,1.0,Semiurban,Approved
+Male,,Not Graduate,36365,8036,479.0,1.0,Rural,Approved
+Male,Yes,Graduate,48350,31778,189.0,1.0,Semiurban,Approved
+Male,Yes,Not Graduate,55720,27734,256.0,1.0,Urban,Approved
+Male,No,Graduate,7897,23173,636.0,1.0,Semiurban,Approved
+Male,No,Graduate,37025,30403,287.0,1.0,Rural,Rejected
+Male,Yes,Graduate,54572,785,589.0,1.0,Rural,Rejected
+Male,No,Graduate,24784,6139,262.0,1.0,Urban,Rejected
+Male,No,Graduate,62830,6344,189.0,1.0,Rural,Rejected
+Male,Yes,Not Graduate,26622,18800,689.0,0.0,Semiurban,Approved
+Male,Yes,Graduate,72053,25372,517.0,1.0,Rural,Approved
+Male,Yes,Graduate,64312,20538,,1.0,Urban,Approved
+Male,Yes,Graduate,9499,14973,,1.0,Rural,Rejected
+Female,Yes,Not Graduate,23936,5619,365.0,1.0,Semiurban,Rejected
+Male,No,Graduate,44463,34704,658.0,1.0,Urban,Approved
+Male,Yes,Graduate,3596,36575,688.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,26779,39919,399.0,1.0,Urban,Approved
+Male,Yes,Graduate,27701,27716,623.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,21215,3236,93.0,1.0,Urban,Approved
+Male,No,Not Graduate,30809,15848,325.0,0.0,Urban,Approved
+Female,Yes,Graduate,16578,2352,220.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,58114,1932,523.0,1.0,Semiurban,Approved
+Female,No,Graduate,6605,10913,392.0,1.0,Rural,Rejected
+Male,Yes,Not Graduate,4339,8556,699.0,1.0,Urban,Approved
+Male,Yes,Graduate,70420,21300,350.0,1.0,Rural,Approved
+Male,Yes,Graduate,45119,5498,,1.0,Urban,Approved
+Male,Yes,Graduate,44321,10582,519.0,1.0,Rural,Approved
+Male,Yes,Graduate,14993,9569,428.0,1.0,Rural,Rejected
+Male,Yes,Graduate,18569,4857,177.0,0.0,Semiurban,Approved
+Male,Yes,Graduate,9031,340,351.0,0.0,Urban,Rejected
+Male,No,Graduate,38551,16766,314.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,9236,26132,550.0,0.0,Urban,Rejected
+Male,Yes,Graduate,9210,8491,545.0,0.0,Rural,Approved
+Male,Yes,Graduate,68655,138,120.0,1.0,Urban,Approved
+Female,Yes,Not Graduate,15475,358,419.0,1.0,Semiurban,Approved
+Female,No,Graduate,63924,9714,214.0,1.0,Semiurban,Approved
+Female,Yes,Graduate,47103,19840,193.0,0.0,Semiurban,Approved
+Male,No,Graduate,24752,34395,390.0,1.0,Urban,Approved
+Male,Yes,Not Graduate,2931,30654,504.0,0.0,Semiurban,Approved
+Female,Yes,Graduate,76103,25879,387.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,38981,15996,55.0,1.0,Semiurban,Approved
+Female,No,Not Graduate,11057,37772,,1.0,Rural,Rejected
+Female,,Not Graduate,76471,26762,536.0,1.0,Rural,Approved
+,,Graduate,1662,13283,512.0,0.0,Urban,Approved
+Male,Yes,Graduate,36242,39420,30.0,1.0,Urban,Approved
+,No,Graduate,21175,19554,221.0,1.0,Semiurban,Rejected
+Female,Yes,Not Graduate,75497,20219,318.0,1.0,Rural,Approved
+Male,No,Graduate,18515,34919,669.0,0.0,Semiurban,Approved
+Male,Yes,Graduate,51557,9429,280.0,1.0,Semiurban,Rejected
+Male,Yes,Not Graduate,34091,39673,579.0,1.0,Rural,Rejected
+Female,Yes,Graduate,11333,19218,210.0,1.0,Rural,Approved
+Male,Yes,Graduate,9396,12452,,1.0,Rural,Approved
+Male,Yes,Graduate,34472,18951,451.0,1.0,Urban,Rejected
+Male,Yes,Graduate,51233,1307,170.0,1.0,Urban,Approved
+Male,No,Graduate,43300,14852,262.0,1.0,Semiurban,Approved
+Female,Yes,Graduate,6847,25232,529.0,1.0,Urban,Approved
+Male,Yes,Graduate,60563,35428,659.0,1.0,Rural,Rejected
+Male,Yes,Graduate,4143,26485,488.0,1.0,Rural,Approved
+Female,Yes,Not Graduate,42285,10238,18.0,1.0,Urban,Rejected
+Male,Yes,Graduate,20181,38975,513.0,1.0,Semiurban,Approved
+Male,Yes,Not Graduate,51526,1140,,1.0,Semiurban,Approved
+Male,Yes,Graduate,17392,24842,444.0,1.0,Urban,Approved
+Male,No,Not Graduate,48799,26421,119.0,1.0,Semiurban,Approved
+Male,No,Not Graduate,18573,1708,161.0,1.0,Semiurban,Rejected
+Female,Yes,Graduate,32182,3630,643.0,1.0,Semiurban,Rejected
+Female,Yes,Graduate,15789,19595,110.0,1.0,Rural,Approved
+Female,Yes,Not Graduate,9427,10485,199.0,0.0,Rural,Approved
+Female,Yes,Graduate,49830,28308,571.0,1.0,Urban,Approved
+Male,Yes,Graduate,68207,26086,89.0,1.0,Rural,Approved
+Male,Yes,Graduate,78954,16859,497.0,0.0,Semiurban,Approved
+Male,No,Not Graduate,66928,7684,96.0,1.0,Rural,Approved
+Male,No,Graduate,52101,25552,202.0,1.0,Urban,Approved
+Male,Yes,Not Graduate,78965,1207,112.0,0.0,Rural,Rejected
+Male,Yes,Graduate,4039,1960,104.0,1.0,Semiurban,Rejected
+Female,Yes,Not Graduate,24169,557,431.0,1.0,Semiurban,Approved
+Male,No,Graduate,72468,29689,206.0,1.0,Urban,Rejected
+Male,Yes,Graduate,22144,13893,9.0,1.0,Rural,Approved
+Male,Yes,Graduate,20245,32272,415.0,1.0,Rural,Approved
+Male,No,Graduate,29728,882,386.0,0.0,Rural,Approved
+Male,Yes,Graduate,36021,37529,175.0,1.0,Semiurban,Approved
+Male,No,Graduate,28428,38635,517.0,1.0,Urban,Approved
+Male,Yes,Graduate,19822,29535,646.0,1.0,Rural,Approved
+Male,Yes,Graduate,59214,12869,321.0,0.0,Semiurban,Rejected
+Male,Yes,Graduate,63792,7166,601.0,1.0,Semiurban,Rejected
+Male,No,Graduate,30555,12982,426.0,0.0,Semiurban,Approved
+Male,No,Graduate,44391,38115,689.0,1.0,Rural,Rejected
+Female,,Graduate,8088,7269,485.0,1.0,Rural,Approved
+Male,Yes,Graduate,7804,28064,81.0,1.0,Rural,Approved
+Male,No,Graduate,8845,13527,149.0,1.0,Rural,Approved
+Male,Yes,Graduate,30800,2454,590.0,1.0,Rural,Approved
+Male,Yes,Graduate,25759,20878,270.0,1.0,Rural,Approved
+Male,No,Graduate,16852,12991,348.0,1.0,Rural,Approved
+Male,Yes,Graduate,34865,2808,316.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,20946,39410,253.0,1.0,Rural,Rejected
+Male,Yes,Graduate,3836,36593,523.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,63532,36304,345.0,1.0,Rural,Approved
+Male,Yes,Graduate,76915,30386,583.0,0.0,Urban,Approved
+Male,Yes,Graduate,9021,3802,569.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,73207,28753,84.0,0.0,Rural,Approved
+Female,No,Graduate,24981,21083,183.0,1.0,Urban,Rejected
+Male,No,Graduate,19974,18354,117.0,,Rural,Approved
+Male,Yes,Graduate,48260,22190,191.0,0.0,Urban,Approved
+,Yes,Graduate,57218,6142,200.0,1.0,Urban,Approved
+Male,Yes,Graduate,46129,28398,73.0,1.0,Urban,Approved
+Male,Yes,Not Graduate,46732,33132,482.0,1.0,Urban,Approved
+Male,Yes,Graduate,68669,19503,108.0,1.0,Semiurban,Approved
+Male,Yes,Not Graduate,52169,34631,552.0,1.0,Semiurban,Rejected
+Female,Yes,Graduate,79521,16499,136.0,1.0,Urban,Approved
+Female,Yes,Graduate,70684,39852,460.0,1.0,Rural,Rejected
+Male,Yes,Graduate,49445,8016,377.0,1.0,Urban,Approved
+Male,Yes,Graduate,14640,2384,51.0,1.0,Semiurban,Approved
+Male,No,Not Graduate,15857,15072,427.0,1.0,Rural,Approved
+Male,No,Graduate,70173,36703,496.0,1.0,Semiurban,Rejected
+Male,Yes,Not Graduate,67133,14482,86.0,1.0,Semiurban,Approved
+Male,No,Graduate,78443,21826,278.0,0.0,Rural,Approved
+Male,Yes,Not Graduate,79758,2490,682.0,1.0,Urban,Approved
+Male,No,Graduate,14424,25518,323.0,1.0,Urban,Approved
+Male,No,Graduate,70786,24045,176.0,1.0,Urban,Approved
+Female,Yes,Graduate,75571,26910,347.0,1.0,Urban,Approved
+Male,Yes,Graduate,58826,24566,201.0,1.0,Rural,Approved
+Male,Yes,Graduate,32151,33905,461.0,,Rural,Approved
+Male,Yes,Graduate,71702,27103,291.0,1.0,Rural,Rejected
+Male,Yes,Not Graduate,50277,36188,344.0,0.0,Semiurban,Approved
+Male,Yes,Graduate,18494,5845,398.0,1.0,Rural,Approved
+Male,Yes,Graduate,68763,21162,533.0,1.0,Urban,Approved
+Male,No,Graduate,61134,36674,248.0,1.0,Semiurban,Approved
+Male,No,Graduate,12300,19337,491.0,1.0,Urban,Approved
+Male,Yes,Graduate,39323,22313,667.0,1.0,Urban,Approved
+Male,Yes,Graduate,65378,26943,600.0,1.0,Rural,Approved
+Male,Yes,Graduate,20208,12413,563.0,1.0,Rural,Approved
+Female,Yes,Graduate,14319,276,466.0,1.0,Urban,Approved
+Male,No,Graduate,76405,17611,97.0,1.0,Urban,Approved
+Male,Yes,Graduate,65370,39105,668.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,10783,11944,103.0,1.0,Rural,Approved
+Male,Yes,Graduate,32073,15906,460.0,0.0,Semiurban,Approved
+Male,Yes,Graduate,80207,20536,436.0,1.0,Semiurban,Approved
+Male,No,Graduate,32433,27810,159.0,0.0,Semiurban,Approved
+Male,No,Graduate,7274,12306,522.0,1.0,Urban,Approved
+Male,Yes,Not Graduate,73555,10503,384.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,12483,19225,30.0,1.0,Semiurban,Rejected
+Male,Yes,Not Graduate,19633,36976,321.0,1.0,Urban,Approved
+Male,No,Graduate,16439,11590,527.0,0.0,Rural,Approved
+Male,No,Graduate,2281,10886,214.0,0.0,Rural,Approved
+Male,Yes,Graduate,58200,12866,383.0,0.0,Semiurban,Approved
+Male,Yes,Not Graduate,29124,1088,459.0,,Urban,Approved
+Female,No,Graduate,8323,3363,634.0,1.0,Rural,Rejected
+Male,Yes,Not Graduate,19989,32792,603.0,1.0,Semiurban,Approved
+Male,No,Not Graduate,41461,9764,187.0,0.0,Semiurban,Rejected
+Male,Yes,Graduate,30618,20620,218.0,1.0,Urban,Rejected
+Male,Yes,Graduate,23763,12935,508.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,15065,8068,472.0,1.0,Rural,Approved
+Male,Yes,Graduate,21854,7295,132.0,1.0,Urban,Approved
+Female,Yes,Not Graduate,44451,11390,121.0,1.0,Rural,Approved
+Male,No,Not Graduate,25148,20131,20.0,1.0,Rural,Approved
+Male,Yes,Graduate,52229,29218,134.0,1.0,Rural,Approved
+Male,Yes,Graduate,43471,10433,573.0,1.0,Semiurban,Rejected
+Male,Yes,Not Graduate,20158,15038,339.0,0.0,Semiurban,Approved
+Male,Yes,Graduate,22753,28182,291.0,1.0,Rural,Approved
+Female,Yes,Not Graduate,65666,11528,148.0,,Rural,Approved
+Male,Yes,Graduate,50063,21281,409.0,0.0,Urban,Approved
+Female,No,Graduate,27890,8605,105.0,1.0,Urban,Approved
+Female,Yes,Graduate,53078,34782,525.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,80525,1381,577.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,34158,1098,77.0,0.0,Urban,Rejected
+,No,Graduate,8352,19810,,1.0,Rural,Rejected
+Male,No,Graduate,4051,24322,67.0,1.0,Semiurban,Rejected
+Male,No,Graduate,73447,32955,41.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,62501,10207,326.0,1.0,Urban,Rejected
+Male,Yes,Graduate,50659,21793,58.0,0.0,Semiurban,Approved
+Male,Yes,Graduate,53207,2092,497.0,1.0,Semiurban,Approved
+Female,Yes,Graduate,34743,28220,27.0,1.0,Urban,Approved
+Male,Yes,Graduate,23300,18514,205.0,1.0,Semiurban,Approved
+Female,Yes,Graduate,77439,38010,458.0,1.0,Urban,Approved
+Male,Yes,Graduate,59328,8549,567.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,8739,22031,687.0,1.0,Urban,Approved
+,No,Graduate,8210,5185,460.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,22884,15271,297.0,1.0,Rural,Approved
+Female,Yes,Graduate,22538,5776,149.0,1.0,Rural,Approved
+Male,No,Not Graduate,42346,12449,92.0,1.0,Rural,Approved
+Female,Yes,Graduate,69321,24297,399.0,1.0,Semiurban,Approved
+Male,No,Graduate,39491,15717,599.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,80557,39233,223.0,1.0,Rural,Approved
+Male,Yes,Graduate,8471,10350,534.0,1.0,Rural,Approved
+,No,Graduate,30639,30622,223.0,0.0,Urban,Approved
+Female,No,Graduate,78567,35323,411.0,0.0,Urban,Rejected
+Male,No,Not Graduate,39211,2951,136.0,1.0,Urban,Approved
+Male,Yes,Graduate,8030,17622,485.0,1.0,Rural,Rejected
+Male,Yes,Graduate,12616,4727,412.0,1.0,Rural,Approved
+Male,Yes,Graduate,67294,38454,37.0,0.0,Rural,Approved
+,Yes,Graduate,1782,36469,346.0,1.0,Urban,Approved
+Female,,Graduate,80973,35548,369.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,3398,23782,577.0,1.0,Rural,Approved
+Male,No,Graduate,5635,28454,400.0,1.0,Semiurban,Approved
+Male,Yes,Not Graduate,8129,2368,226.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,66531,15592,582.0,1.0,Semiurban,Approved
+Female,Yes,Graduate,34880,22173,677.0,0.0,Urban,Approved
+Male,No,Graduate,18571,33204,210.0,1.0,Semiurban,Rejected
+Female,No,Graduate,21574,35596,25.0,0.0,Rural,Approved
+Male,No,Graduate,69343,34324,,1.0,Urban,Approved
+Female,No,Graduate,41401,23864,526.0,1.0,Rural,Rejected
+Male,No,Graduate,12705,30750,578.0,1.0,Rural,Approved
+Male,No,Not Graduate,57161,10576,333.0,1.0,Urban,Approved
+Female,Yes,Graduate,7406,16566,420.0,1.0,Rural,Approved
+Male,Yes,Graduate,4091,7190,326.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,64487,23071,689.0,1.0,Urban,Approved
+Female,No,Graduate,64870,38333,90.0,1.0,Rural,Approved
+Female,,Graduate,55900,15369,482.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,26650,24035,476.0,1.0,Rural,Approved
+Male,No,Graduate,33352,1589,433.0,1.0,Semiurban,Rejected
+Male,No,Graduate,44370,25235,697.0,1.0,Rural,Rejected
+Male,Yes,Not Graduate,54256,159,212.0,1.0,Urban,Rejected
+Male,Yes,Graduate,57981,12145,591.0,1.0,Urban,Rejected
+Male,No,Graduate,2783,15373,395.0,1.0,Rural,Approved
+Male,Yes,Graduate,35191,31921,106.0,0.0,Urban,Rejected
+Male,No,Graduate,2625,39323,353.0,1.0,Rural,Approved
+Male,Yes,Graduate,68565,16237,216.0,1.0,Urban,Approved
+Male,No,Graduate,27670,8244,522.0,1.0,Semiurban,Approved
+Male,No,Not Graduate,9938,14743,644.0,1.0,Rural,Approved
+Male,No,Graduate,21595,31566,594.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,17654,18691,174.0,1.0,Semiurban,Rejected
+Male,No,Graduate,9504,33996,30.0,1.0,Rural,Approved
+Female,No,Graduate,11252,5590,162.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,56926,5585,447.0,1.0,Rural,Approved
+Male,No,Graduate,28319,9227,303.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,25717,28278,227.0,1.0,Rural,Approved
+Male,Yes,Graduate,34494,38814,677.0,1.0,Rural,Approved
+Male,Yes,Graduate,16536,12237,503.0,1.0,Urban,Rejected
+Male,Yes,Not Graduate,78775,15649,238.0,1.0,Rural,Rejected
+Male,Yes,Not Graduate,50916,37713,28.0,1.0,Rural,Rejected
+Male,No,Graduate,11087,7927,561.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,2145,7016,156.0,1.0,Rural,Rejected
+Female,No,Graduate,32430,14027,116.0,1.0,Urban,Approved
+Male,Yes,Not Graduate,31590,24142,411.0,1.0,Semiurban,Rejected
+Male,Yes,Not Graduate,53642,23545,604.0,0.0,Semiurban,Approved
+Male,Yes,Graduate,27975,31897,491.0,1.0,Urban,Approved
+Female,No,Not Graduate,20388,3167,375.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,45232,26917,422.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,47805,22736,317.0,1.0,Semiurban,Approved
+Female,No,Graduate,47537,27990,142.0,1.0,Semiurban,Approved
+Female,Yes,Graduate,10846,14087,291.0,1.0,Urban,Approved
+Female,Yes,Graduate,2087,22440,81.0,1.0,Urban,Approved
+Male,Yes,Not Graduate,14263,35205,489.0,0.0,Semiurban,Approved
+Male,No,Not Graduate,60665,15275,360.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,71115,5276,568.0,1.0,Urban,Approved
+Male,No,Graduate,37616,37496,334.0,1.0,Urban,Approved
+Male,Yes,Graduate,27056,19008,451.0,1.0,Urban,Approved
+Male,No,Graduate,60542,5738,108.0,1.0,Semiurban,Rejected
+Female,No,Graduate,19599,32402,67.0,1.0,Semiurban,Rejected
+Male,No,Graduate,46596,5793,516.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,73486,37291,266.0,1.0,Urban,Rejected
+Male,No,Graduate,14730,5571,421.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,30509,31331,460.0,1.0,Urban,Rejected
+Male,,Graduate,72469,16209,73.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,35366,25394,603.0,1.0,Urban,Approved
+Male,No,Graduate,78475,25682,162.0,1.0,Semiurban,Approved
+Male,No,Graduate,43355,2224,274.0,0.0,Rural,Approved
+Male,No,Not Graduate,7916,32441,87.0,1.0,Rural,Approved
+Male,Yes,Graduate,74016,39129,323.0,1.0,Urban,Approved
+Female,Yes,Not Graduate,57415,34716,670.0,1.0,Semiurban,Rejected
+Male,No,Not Graduate,19558,26586,568.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,78137,23478,256.0,1.0,Urban,Approved
+Female,Yes,Not Graduate,42218,6318,618.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,34102,28694,422.0,1.0,Urban,Approved
+Female,Yes,Not Graduate,76158,20180,33.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,79612,12180,292.0,1.0,Urban,Approved
+Female,Yes,Not Graduate,59567,33002,457.0,1.0,Semiurban,Approved
+Male,Yes,Not Graduate,29016,15372,309.0,1.0,Urban,Approved
+,Yes,Not Graduate,2589,29796,76.0,1.0,Semiurban,Approved
+Male,No,Not Graduate,38846,24427,15.0,0.0,Rural,Approved
+Female,Yes,Graduate,76163,33290,145.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,11987,28099,172.0,1.0,Urban,Rejected
+Male,No,Graduate,1655,9821,91.0,1.0,Rural,Rejected
+Female,Yes,Graduate,68994,5832,658.0,1.0,Semiurban,Rejected
+Male,No,Graduate,77729,12820,428.0,1.0,Rural,Rejected
+Male,No,Graduate,40047,16211,81.0,0.0,Semiurban,Approved
+Male,Yes,Not Graduate,30295,39890,245.0,1.0,Rural,Approved
+Male,Yes,Graduate,56796,5842,54.0,1.0,Urban,Rejected
+Male,No,Not Graduate,22947,1316,626.0,1.0,Semiurban,Rejected
+Male,No,Graduate,38098,17508,270.0,1.0,Semiurban,Approved
+Female,Yes,Not Graduate,43314,22005,184.0,1.0,Urban,Approved
+Male,Yes,Not Graduate,76830,15206,174.0,1.0,Rural,Approved
+Male,Yes,Graduate,64778,18971,665.0,1.0,Urban,Approved
+Female,No,Graduate,56577,25599,378.0,1.0,Urban,Approved
+Female,Yes,Graduate,73406,22056,62.0,1.0,Rural,Approved
+Male,No,Graduate,11028,1378,698.0,1.0,Urban,Approved
+Male,Yes,Graduate,51600,1519,427.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,9679,22161,515.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,50281,38861,349.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,56767,5355,135.0,1.0,Urban,Rejected
+Male,Yes,Graduate,25452,9083,417.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,55298,38342,375.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,52439,20456,279.0,1.0,Semiurban,Approved
+Female,No,Not Graduate,31016,13324,652.0,0.0,Semiurban,Rejected
+Female,Yes,Graduate,58026,2257,613.0,1.0,Semiurban,Approved
+Male,Yes,Not Graduate,11949,27364,387.0,1.0,Semiurban,Rejected
+Male,,Graduate,51790,24972,81.0,1.0,Urban,Rejected
+Male,No,Graduate,74454,26654,256.0,1.0,Semiurban,Approved
+Female,No,Graduate,24246,15233,51.0,1.0,Semiurban,Approved
+Male,No,Graduate,69490,15887,385.0,1.0,Rural,Approved
+Male,Yes,Graduate,60310,29320,49.0,1.0,Urban,Approved
+Female,Yes,Graduate,16723,20808,178.0,,Urban,Approved
+Female,No,Graduate,73737,30154,220.0,1.0,Urban,Approved
+Female,No,Graduate,4097,34773,501.0,1.0,Urban,Approved
+Male,Yes,Graduate,67177,27747,688.0,1.0,Semiurban,Approved
+Male,No,Graduate,4159,10860,47.0,0.0,Semiurban,Approved
+Male,Yes,Graduate,76067,18156,377.0,1.0,Rural,Approved
+Female,Yes,Not Graduate,16537,20360,159.0,1.0,Rural,Approved
+Female,Yes,Graduate,48238,18135,119.0,1.0,Urban,Approved
+Male,Yes,Graduate,73178,25351,488.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,13609,30499,,1.0,Rural,Approved
+Male,Yes,Graduate,23510,23554,55.0,0.0,Urban,Rejected
+Female,No,Graduate,10287,19604,583.0,1.0,Urban,Approved
+Female,Yes,Not Graduate,9972,16923,374.0,1.0,Rural,Approved
+Male,Yes,Graduate,24883,8547,77.0,1.0,Semiurban,Approved
+Male,No,Graduate,63209,33002,307.0,1.0,Rural,Rejected
+Male,No,Graduate,71285,14562,304.0,1.0,Rural,Rejected
+Female,No,Graduate,36018,7480,211.0,1.0,Semiurban,Rejected
+Female,No,Graduate,55409,26672,69.0,1.0,Semiurban,Approved
+Female,No,Graduate,19851,4213,322.0,1.0,Urban,Approved
+Male,Yes,Graduate,71124,10293,169.0,1.0,Urban,Approved
+Male,Yes,Graduate,54830,34441,339.0,1.0,Rural,Approved
+Male,Yes,Not Graduate,16782,2100,536.0,1.0,Semiurban,Rejected
+Male,Yes,Not Graduate,23278,28172,346.0,1.0,Urban,Approved
+Female,Yes,Graduate,25764,20132,614.0,1.0,Rural,Rejected
+,No,Graduate,61175,18199,312.0,1.0,Semiurban,Approved
+Female,Yes,Graduate,6575,36609,511.0,1.0,Rural,Rejected
+Female,Yes,Graduate,77448,8016,658.0,1.0,Urban,Approved
+Male,Yes,Graduate,49954,39779,346.0,1.0,Urban,Approved
+Male,No,Graduate,29865,37261,558.0,1.0,Semiurban,Approved
+Female,Yes,Not Graduate,74266,31881,647.0,0.0,Rural,Approved
+Female,No,Graduate,49700,17058,283.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,12502,24472,172.0,1.0,Urban,Rejected
+Male,Yes,Graduate,15447,34926,451.0,0.0,Urban,Approved
+Male,Yes,Graduate,80722,34832,327.0,1.0,Rural,Approved
+Female,No,Not Graduate,80110,36021,597.0,1.0,Rural,Approved
+Male,Yes,Graduate,53642,24087,512.0,1.0,Rural,Approved
+Male,No,Graduate,57807,12828,694.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,5993,31128,395.0,1.0,Rural,Rejected
+Male,Yes,Graduate,51585,1401,611.0,1.0,Rural,Rejected
+Male,No,Graduate,35728,19643,699.0,1.0,Urban,Rejected
+Male,No,Graduate,53375,15193,502.0,1.0,Urban,Rejected
+Male,No,Graduate,33155,26853,498.0,1.0,Rural,Approved
+,No,Graduate,44972,20307,81.0,1.0,Rural,Rejected
+Male,No,Graduate,50937,36982,517.0,1.0,Urban,Approved
+Male,No,Graduate,50916,19611,398.0,1.0,Rural,Approved
+Female,No,Graduate,61211,11950,627.0,1.0,Semiurban,Approved
+Male,No,Graduate,8316,10704,303.0,1.0,Semiurban,Rejected
+Male,No,Graduate,78675,11867,377.0,0.0,Semiurban,Rejected
+Female,,Not Graduate,65807,2745,557.0,0.0,Rural,Approved
+Male,No,Not Graduate,48233,3866,657.0,1.0,Urban,Rejected
+Male,Yes,Not Graduate,12740,32245,576.0,1.0,Rural,Rejected
+Male,No,Graduate,72863,5818,195.0,1.0,Rural,Approved
+Male,No,Graduate,34262,30116,453.0,1.0,Urban,Approved
+Male,Yes,Graduate,9759,15493,578.0,1.0,Urban,Rejected
+Male,No,Graduate,51639,28038,371.0,0.0,Urban,Approved
+Male,Yes,Not Graduate,16349,20447,131.0,,Semiurban,Approved
+Male,Yes,Graduate,56369,30431,196.0,1.0,Rural,Approved
+Male,No,Graduate,64595,17908,688.0,1.0,Urban,Approved
+Male,Yes,Graduate,72410,29336,428.0,1.0,Rural,Rejected
+Male,No,Graduate,25067,4025,634.0,1.0,Semiurban,Approved
+Male,No,Graduate,36792,20093,260.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,76313,6155,627.0,1.0,Urban,Rejected
+Female,Yes,Graduate,53131,33487,557.0,1.0,Urban,Rejected
+Male,Yes,Graduate,11385,20963,343.0,1.0,Rural,Approved
+Male,Yes,Graduate,61159,20936,100.0,1.0,Urban,Approved
+Male,No,Not Graduate,55806,4426,538.0,1.0,Rural,Approved
+Male,,Not Graduate,67814,23303,71.0,0.0,Urban,Approved
+Male,Yes,Not Graduate,66587,27606,670.0,1.0,Rural,Rejected
+Female,Yes,Not Graduate,30665,28151,520.0,1.0,Rural,Approved
+Female,Yes,Graduate,60429,13767,147.0,1.0,Rural,Approved
+Male,No,Graduate,68528,11308,193.0,1.0,Rural,Approved
+Female,Yes,Graduate,51312,24770,213.0,1.0,Semiurban,Rejected
+Male,No,Graduate,52000,28572,222.0,1.0,Rural,Rejected
+Male,Yes,Not Graduate,80651,2204,264.0,1.0,Urban,Approved
+Male,No,Graduate,60143,27233,143.0,1.0,Semiurban,Rejected
+Female,Yes,Not Graduate,46400,21729,581.0,0.0,Semiurban,Approved
+Male,Yes,Graduate,44446,31131,96.0,1.0,Rural,Approved
+Male,No,Graduate,9351,33870,215.0,1.0,Semiurban,Rejected
+Male,Yes,Graduate,17788,38011,137.0,0.0,Rural,Approved
+Male,No,Not Graduate,74192,39382,,1.0,Urban,Rejected
+Male,No,Graduate,69080,21607,129.0,1.0,Rural,Approved
+Male,Yes,Graduate,8868,24968,393.0,1.0,Semiurban,Approved
+Male,Yes,Graduate,47903,33398,622.0,1.0,Urban,Rejected
+Male,No,Graduate,10668,11908,46.0,1.0,Rural,Approved
+Male,Yes,Graduate,51379,26423,349.0,0.0,Urban,Rejected
+Male,Yes,Graduate,61371,9171,653.0,1.0,Urban,Rejected
+Male,Yes,Graduate,33674,12721,29.0,0.0,Semiurban,Approved
+Male,Yes,Graduate,8081,16616,250.0,1.0,Urban,Approved
+Female,Yes,Graduate,73353,38458,463.0,0.0,Semiurban,Approved
+Male,No,Graduate,65546,7659,629.0,1.0,Urban,Approved
+Male,No,Graduate,51178,11704,311.0,1.0,Rural,Approved
+Male,No,Graduate,28149,32793,604.0,1.0,Urban,Approved
+Male,No,Graduate,16067,31226,603.0,1.0,Rural,Approved
+Male,Yes,Graduate,63444,23852,77.0,1.0,Rural,Approved

@@ -1,4 +1,4 @@
-package com.Ionoxetechlms.ui.profile
+Startpackage com.Ionoxetechlms.ui.profile
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -112,6 +112,79 @@ fun ProfileScreen(
     }
 
     val p = profileData ?: ProfileResponse("success")
+    var showNotesDialog by remember { mutableStateOf(false) }
+    var noteInput by remember { mutableStateOf("") }
+    var savedNotes by remember { mutableStateOf<List<String>>(emptyList()) }
+
+    LaunchedEffect(showNotesDialog) {
+        if (showNotesDialog) {
+            try {
+                val res = ApiClient.apiService.getStudentNotes(studentId)
+                val arr = res.body()?.getAsJsonArray("notes")
+                if (arr != null) {
+                    savedNotes = arr.mapNotNull { it.asJsonObject.get("note_text")?.asString }
+                }
+            } catch (_: Exception) {}
+        }
+    }
+
+    if (showNotesDialog) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showNotesDialog = false },
+            containerColor = Color.White,
+            title = { Text("My Study Notes", fontWeight = FontWeight.Bold, color = NavyDark) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    androidx.compose.material3.OutlinedTextField(
+                        value = noteInput,
+                        onValueChange = { noteInput = it },
+                        label = { Text("Write a note...") },
+                        minLines = 2,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    if (savedNotes.isNotEmpty()) {
+                        Text("Saved Notes:", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = NavyDark)
+                        savedNotes.take(5).forEach { n ->
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = Color(0xFFF8FAFC),
+                                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(n, fontSize = 12.sp, color = NavyDark, modifier = Modifier.padding(8.dp))
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        val txt = noteInput.trim()
+                        if (txt.isNotEmpty()) {
+                            coroutineScope.launch {
+                                try {
+                                    ApiClient.apiService.saveStudentNote(
+                                        mapOf("student_id" to studentId, "note_text" to txt)
+                                    )
+                                    savedNotes = listOf(txt) + savedNotes
+                                    noteInput = ""
+                                } catch (_: Exception) {}
+                            }
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7C3AED))
+                ) {
+                    Text("Save Note", color = Color.White)
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { showNotesDialog = false }) {
+                    Text("Close", color = Color(0xFF64748B))
+                }
+            }
+        )
+    }
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -123,38 +196,98 @@ fun ProfileScreen(
             }
         } else {
             LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color(0xFFF8FAFC))
+                    .padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                contentPadding = PaddingValues(top = 16.dp, bottom = 32.dp)
             ) {
-                // Hero Profile Card
+                // Corporate EdTech Profile Hero Card
                 item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White),
-                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(
+                                brush = androidx.compose.ui.graphics.Brush.horizontalGradient(
+                                    colors = listOf(Color(0xFF4F46E5), Color(0xFF7C3AED), Color(0xFFF97316))
+                                ),
+                                shape = RoundedCornerShape(22.dp)
+                            )
+                            .padding(20.dp)
                     ) {
-                        Column(modifier = Modifier.padding(20.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    text = "STUDENT PROFILE",
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White.copy(alpha = 0.85f),
+                                    letterSpacing = 1.sp
+                                )
+                                Text(
+                                    text = studentName,
+                                    fontSize = 22.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = Color.White
+                                )
+                                Text(
+                                    text = "ID: #$studentId",
+                                    fontSize = 12.sp,
+                                    color = Color.White.copy(alpha = 0.85f)
+                                )
+                            }
+                            Surface(
+                                shape = RoundedCornerShape(20.dp),
+                                color = Color.White.copy(alpha = 0.22f)
+                            ) {
+                                Text(
+                                    text = "ACTIVE",
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Profile Details & Menu Card
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        color = Color.White,
+                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(20.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                // Avatar Circle
                                 Box(
                                     modifier = Modifier
-                                        .size(60.dp)
-                                        .clip(CircleShape)
-                                        .background(BrandOrange),
+                                        .size(72.dp)
+                                        .clip(RoundedCornerShape(18.dp))
+                                        .background(Color(0xFFEDE9FE)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     val initial = (p.name ?: "S").take(1).uppercase()
                                     Text(
                                         text = initial,
-                                        fontSize = 24.sp,
+                                        fontSize = 28.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color.White
+                                        color = Color(0xFF6D28D9)
                                     )
                                 }
 
@@ -163,75 +296,76 @@ fun ProfileScreen(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         text = p.name ?: "Student",
-                                        fontSize = 18.sp,
+                                        fontSize = 19.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = NavyDark
                                     )
-                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Spacer(modifier = Modifier.height(4.dp))
                                     Text(
-                                        text = p.email ?: "",
-                                        fontSize = 12.sp,
-                                        color = LightMuted
+                                        text = p.batchName ?: p.email ?: "Student",
+                                        fontSize = 13.sp,
+                                        color = Color(0xFF64748B)
                                     )
                                 }
                             }
 
-                            Spacer(modifier = Modifier.height(14.dp))
-
-                            // Badges Row
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Surface(
-                                    shape = RoundedCornerShape(100.dp),
-                                    color = OrangeBg,
-                                    border = BorderStroke(1.dp, OrangeBorder)
-                                ) {
-                                    Text(
-                                        text = "ID: ${p.studentId ?: "IO-ST251101"}",
-                                        fontSize = 10.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = BrandOrange,
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                                    )
-                                }
-
-                                Surface(
-                                    shape = RoundedCornerShape(100.dp),
-                                    color = LightGreenSoft,
-                                    border = BorderStroke(1.dp, Color(0x3316A34A))
-                                ) {
-                                    Text(
-                                        text = p.batchName ?: "General Batch",
-                                        fontSize = 10.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = ProfessionalGreen,
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                                    )
-                                }
-                            }
-
-                            Spacer(modifier = Modifier.height(16.dp))
-
-                            // Edit Profile Button
-                            Button(
-                                onClick = {
-                                    editName = p.name ?: ""
-                                    editEmail = p.email ?: ""
-                                    editPhone = p.phone ?: ""
-                                    editAddress = p.address ?: ""
-                                    showEditDialog = true
-                                },
-                                colors = ButtonDefaults.buttonColors(containerColor = BrandOrange),
-                                shape = RoundedCornerShape(8.dp),
-                                modifier = Modifier.fillMaxWidth()
+                            // 2 Pill Action Buttons (Achievements & Notes)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                Icon(Icons.Default.Edit, contentDescription = "Edit", tint = Color.White, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text("Edit Profile", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Color.White)
+                                Surface(
+                                    shape = RoundedCornerShape(50),
+                                    color = Color(0xFFF1F5F9),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .clickable { onCertificatesClick() }
+                                ) {
+                                    Text(
+                                        text = "Achievements",
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = NavyDark,
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                        modifier = Modifier.padding(vertical = 10.dp)
+                                    )
+                                }
+                                Surface(
+                                    shape = RoundedCornerShape(50),
+                                    color = Color(0xFFF1F5F9),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .clickable { showNotesDialog = true }
+                                ) {
+                                    Text(
+                                        text = "Notes",
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = NavyDark,
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                        modifier = Modifier.padding(vertical = 10.dp)
+                                    )
+                                }
+                            }
+
+                            // About Section
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    text = "About",
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = NavyDark
+                                )
+                                Text(
+                                    text = "Enrolled in ${p.batchName ?: "Ionoxe LMS"}. Email: ${p.email ?: "N/A"} • ID: ${p.studentId ?: "N/A"}",
+                                    fontSize = 13.sp,
+                                    color = Color(0xFF475569),
+                                    lineHeight = 19.sp
+                                )
                             }
                         }
                     }
                 }
-
                 // Personal Info Card
                 item {
                     Card(

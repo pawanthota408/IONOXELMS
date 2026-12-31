@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -91,9 +93,18 @@ fun AssignmentDetailScreen(
             if (res.isSuccessful && res.body() != null) {
                 detail = res.body()
             }
-        } catch (_: Exception) {
-            // Mock Detail
+        } catch (e: Exception) {
             detail = AssignmentDetailResponse(
+                status = "error",
+                assignmentId = assignmentId,
+                title = "API Error (ID=$assignmentId): ${e.javaClass.simpleName}",
+                courseName = e.localizedMessage ?: "Unknown error",
+                totalMarks = 0,
+                resolvedType = "mcq",
+                submitted = false,
+                questions = emptyList()
+            )
+            if (false) detail = AssignmentDetailResponse(
                 status = "success",
                 assignmentId = assignmentId,
                 title = "Machine Learning Regression Model Assignment",
@@ -136,7 +147,10 @@ fun AssignmentDetailScreen(
     val isSubmitted = data.submitted
 
     Surface(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding(),
         color = Color(0xFFF1F3F8)
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -454,7 +468,7 @@ fun QuestionReviewCard(
                                 text = when {
                                     isCorrect -> "CORRECT"
                                     isWrong -> "WRONG"
-                                    else -> "SKIPPED"
+                                    else -> "SUBMITTED"
                                 },
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold,
@@ -568,6 +582,35 @@ fun QuestionReviewCard(
                         } else if (isStudentSelected) {
                             Icon(Icons.Default.Cancel, contentDescription = "Wrong", tint = Color(0xFFDC2626), modifier = Modifier.size(16.dp))
                         }
+                    }
+                }
+            }
+
+            // Descriptive Student Answer
+            if (q.options.isEmpty() && !q.studentAnswer.isNullOrBlank()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = Color(0xFFF8FAFC),
+                    border = BorderStroke(1.dp, LightBorder)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            text = "Your Answer:",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = LightMuted
+                        )
+                        Text(
+                            text = q.studentAnswer,
+                            fontSize = 13.sp,
+                            color = NavyDark
+                        )
                     }
                 }
             }

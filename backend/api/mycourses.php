@@ -31,6 +31,7 @@ if (!$configLoaded || !isset($conn) || !($conn instanceof mysqli)) {
 }
 
 $student_id = isset($_GET['student_id']) ? intval($_GET['student_id']) : (isset($_POST['student_id']) ? intval($_POST['student_id']) : 0);
+$show_all   = isset($_GET['all']) && ($_GET['all'] === '1' || $_GET['all'] === 'true');
 
 // Student verification
 $student_name = "Student";
@@ -49,9 +50,21 @@ if ($student_id > 0) {
     }
 }
 
-// Fetch enrolled courses
+// Fetch courses: all courses if ?all=1, otherwise ONLY enrolled courses
 $courses_arr = [];
-if ($student_id > 0) {
+if ($show_all) {
+    $all_res = $conn->query("SELECT id, title, description, thumbnail FROM courses ORDER BY title ASC");
+    if ($all_res) {
+        while ($row = $all_res->fetch_assoc()) {
+            $courses_arr[] = [
+                "id"          => (string)$row['id'],
+                "title"       => $row['title'] ?? '',
+                "description" => $row['description'] ?? '',
+                "thumbnail"   => $row['thumbnail'] ?? ''
+            ];
+        }
+    }
+} elseif ($student_id > 0) {
     $c_stmt = $conn->prepare("
         SELECT c.id, c.title, c.description, c.thumbnail
         FROM courses c
@@ -72,21 +85,6 @@ if ($student_id > 0) {
             ];
         }
         $c_stmt->close();
-    }
-}
-
-// Fallback: If no enrollments, fetch all available courses so student can browse
-if (empty($courses_arr)) {
-    $all_res = $conn->query("SELECT id, title, description, thumbnail FROM courses ORDER BY title ASC LIMIT 10");
-    if ($all_res) {
-        while ($row = $all_res->fetch_assoc()) {
-            $courses_arr[] = [
-                "id"          => (string)$row['id'],
-                "title"       => $row['title'] ?? '',
-                "description" => $row['description'] ?? '',
-                "thumbnail"   => $row['thumbnail'] ?? ''
-            ];
-        }
     }
 }
 
